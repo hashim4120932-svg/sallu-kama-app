@@ -884,7 +884,7 @@
     <div class="drawer-head">
       <div>
         <div class="drawer-head-title">صلّوا كما رأيتموني أُصلّي</div>
-        <div class="drawer-head-sub">الإصدار 1.4.0 • يعمل دون إنترنت</div>
+        <div class="drawer-head-sub">الإصدار 1.4.1 • يعمل دون إنترنت</div>
       </div>
       <button class="drawer-close" id="btnCloseDrawer" aria-label="إغلاق القائمة">×</button>
     </div>
@@ -988,9 +988,9 @@
       </div>
       <div style="width:58px; height:58px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#0f4c3a,#176b52); color:#f2d179; display:grid; place-items:center; font-size:26px; font-weight:800;">۞</div>
       <h3 style="font-size:1.22rem; margin:0 0 4px; color:var(--primary);">صلّوا كما رأيتموني أُصلّي</h3>
-      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.4.0 • يعمل دون إنترنت</div>
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.4.1 • يعمل دون إنترنت</div>
       <p style="font-size:0.9rem; color:var(--text); margin:0 0 14px; line-height:1.8;">
-        موسوعة علمية وعملية شاملة لصفة صلاة النبي محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.
+        موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.
       </p>
       <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:12px;">
         <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:4px;">المنسّق وصاحب الفكرة</div>
@@ -1003,7 +1003,7 @@
         </div>
       </div>
       <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
-        نسأل الله أن يتقبل منا ومنكم، وأن يجعله خالصًا لوجهه الكريم.
+        هذا البرنامج صدقةٌ جاريةٌ عنّي وعن والدي، وعن كلِّ مَن ساهم في نشره بأيِّ طريقةٍ كانت. نسأل الله أن يتقبل منا ومنكم، وأن يجعله خالصًا لوجهه الكريم.
       </div>
     </div>
   </div>
@@ -1035,18 +1035,58 @@
 
 <script>
 /* ================= CONFIG & STATE ================= */
-const APP_VERSION = "1.4.0";
+const APP_VERSION = "1.4.1";
 const STATE_KEY = "sallu_kama_state_v1";
 const SEEN_VER_KEY = "sallu_kama_seen_ver";
 
 const CHANGELOG = [
+  {
+    version: "1.4.1",
+    label: "تحسينات النصوص والسجل",
+    date: "ديسمبر 2026",
+    items: [
+      "تحديث قسم «الجديد والتحديثات» ليشمل جميع الإصدارات السابقة والحالية.",
+      "تعديل عبارة «نبينا محمد ﷺ» وإضافة رسالة الصدقة الجارية في قسم «حول البرنامج».",
+      "مزامنة رقم الإصدار في نافذة «حول البرنامج» للنسختين العربية والإنجليزية."
+    ]
+  },
+  {
+    version: "1.4.0",
+    label: "تكبيرات الانتقال والتسليمتان",
+    date: "ديسمبر 2026",
+    items: [
+      "إضافة قسم مستقل لـ «تكبيرات الانتقال وحكمها» (الخطوة 23) في وضعي المبتدئين والعلمي بالعربية والإنجليزية مع ذكر الخلاف الفقهي الموثق والأدلة ومواضع رفع اليدين.",
+      "إضافة جميع تكبيرات الانتقال داخل محاكاة الركعتين المتحركة.",
+      "إضافة تسجيلات صوتية لتكرار أذكار الركوع والسجود والجلوس بين السجدتين 3 مرات بالعربية والإنجليزية.",
+      "إضافة التسليمة الثانية (يمينًا ثم يسارًا) مع صورتين جديدتين تظهران حركة التفات الرأس مع بقاء الطمس الكامل."
+    ]
+  },
+  {
+    version: "1.3.0",
+    label: "المحاكاة الصوتية المتحركة",
+    date: "ديسمبر 2026",
+    items: [
+      "إطلاق محاكاة تفاعلية متحركة لصفّة ركعتين كاملتين من التكبير إلى التسليم بصوت واضح وتدرّج حركي بين الهيئات.",
+      "إضافة اختصار مباشر للمحاكاة من الصفحة الرئيسية والقائمة الجانبية.",
+      "إضافة تسجيلات صوتية جديدة لتكبيرة الإحرام والفاتحة وسورتي الإخلاص والكوثر بالعربية والإنجليزية."
+    ]
+  },
+  {
+    version: "1.2.0",
+    label: "اكتمال الصوتيات الكاملة",
+    date: "ديسمبر 2026",
+    items: [
+      "استكمال جميع التسجيلات الصوتية البشرية الواضحة (120 ملف MP3) لجميع الأذكار الستين بالعربية والإنجليزية.",
+      "تحسين الأداء والعمل الكامل دون إنترنت مع ضغط الملفات الصوتية."
+    ]
+  },
   {
     version: "1.0.0",
     label: "الإصدار التأسيسي",
     date: "ديسمبر 2026",
     items: [
       "إطلاق الموسوعة التفاعلية «صلّوا كما رأيتموني أُصلّي» (v1.0.0) وفق بنية PWA/TWA القابلة للتحديث التلقائي.",
-      "استبدال الرسوم التخطيطية بـ 6 رسوم تعليمية كاملة عالية الوضوح مع طمس الوجه تمامًا دون أي ملامح.",
+      "استبدال الرسوم التخطيطية برسوم تعليمية كاملة عالية الوضوح مع طمس الرأس كاملًا دون أي ملامح.",
       "تعميق «الوضع العلمي المفصّل» بذكر الأدلة الكاملة والتخريج وتحرير مسألتَي إسبال اليدين (مخالفته لأدلة القبض) والبسملة (رجحان الإسرار).",
       "إضافة بحث مفصّل بالصور المطموسة الرأس عن «أحكام الصلاة على الكرسي وموضعه في الصف» وتوسيع موسوعة الأذكار إلى 60 صيغة موثّقة."
     ]
@@ -2694,7 +2734,7 @@ const I18N_UI = {
     brand: "صلّوا كما رأيتموني أُصلّي",
     langBtn: "EN",
     drawerLang: "Language: English",
-    drawerSub: "الإصدار 1.4.0 • يعمل دون إنترنت",
+    drawerSub: "الإصدار 1.4.1 • يعمل دون إنترنت",
     drawerFoot: "إعداد وتنسيق: أبو مالك هاشم بلقصير الحضرمي",
     nav: { viewHome: "الرئيسية", viewSteps: "المراحل", viewTypes: "الصلوات", viewAdhkar: "الأذكار", viewSearch: "البحث" },
     drawerGroups: ["الأقسام التعليمية", "أدوات ومزايا", "التحديثات والتعريف"],
@@ -2718,15 +2758,15 @@ const I18N_UI = {
     modeBeg: "◈ الوضع المبسّط للمبتدئين",
     modeSch: "✦ الوضع العلمي المفصّل",
     aboutTitle: "◈ حول البرنامج",
-    aboutVer: "الإصدار 1.4.0 • يعمل دون إنترنت",
-    aboutDesc: "موسوعة علمية وعملية شاملة لصفة صلاة النبي محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.",
+    aboutVer: "الإصدار 1.4.1 • يعمل دون إنترنت",
+    aboutDesc: "موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.",
     aboutRole: "المنسّق وصاحب الفكرة",
     aboutName: "أبو مالك هاشم بلقصير الحضرمي",
     aboutPhoneLabel: "جوال / واتساب:",
     aboutCall: "اتصال",
     aboutWa: "واتساب",
     aboutCopy: "نسخ الرقم",
-    aboutDua: "نسأل الله أن يتقبل منا ومنكم، وأن يجعله خالصًا لوجهه الكريم.",
+    aboutDua: "هذا البرنامج صدقةٌ جاريةٌ عنّي وعن والدي، وعن كلِّ مَن ساهم في نشره بأيِّ طريقةٍ كانت. نسأل الله أن يتقبل منا ومنكم، وأن يجعله خالصًا لوجهه الكريم.",
     whatsNewTitle: "✦ ما الجديد في التطبيق",
     confirmTitle: "تأكيد الإجراء",
     confirmCancel: "إلغاء",
@@ -2761,15 +2801,15 @@ const I18N_UI = {
     modeBeg: "◈ Simplified (Beginners)",
     modeSch: "✦ Detailed Scholarly Mode",
     aboutTitle: "◈ About the App",
-    aboutVer: "Version 1.0.0 • Works Offline",
-    aboutDesc: "A comprehensive scientific and practical encyclopedia of the Prophet's prayer ﷺ from Takbir to Taslim, grounded in authentic evidence from the Quran and Sunnah. Features Beginner and Detailed Scholarly modes, 10 prayer types, 60 verified Adhkar formulas, and Chair Prayer rules with fully head-obscured illustrations.",
+    aboutVer: "Version 1.4.1 • Works Offline",
+    aboutDesc: "A comprehensive scientific and practical encyclopedia of our Prophet Muhammad's prayer ﷺ from Takbir to Taslim, grounded in authentic evidence from the Quran and Sunnah. Features Beginner and Detailed Scholarly modes, 10 prayer types, 60 verified Adhkar formulas, and Chair Prayer rules with fully head-obscured illustrations.",
     aboutRole: "Coordinator & Concept Creator",
     aboutName: "Abu Malik Hashim Balqaseer Al-Hadrami",
     aboutPhoneLabel: "Phone / WhatsApp:",
     aboutCall: "Call",
     aboutWa: "WhatsApp",
     aboutCopy: "Copy Number",
-    aboutDua: "May Allah accept this work from us and you, and make it sincerely for His sake.",
+    aboutDua: "This app is an ongoing charity (Sadaqah Jariyah) on behalf of myself, my parents, and everyone who contributes to sharing it in any way. May Allah accept this work from us and you, and make it sincerely for His sake.",
     whatsNewTitle: "✦ What's New",
     confirmTitle: "Confirm Action",
     confirmCancel: "Cancel",
