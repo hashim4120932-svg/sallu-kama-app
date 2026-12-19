@@ -914,7 +914,7 @@
     <div class="drawer-head">
       <div>
         <div class="drawer-head-title">صلّوا كما رأيتموني أُصلّي</div>
-        <div class="drawer-head-sub">الإصدار 1.4.3 • يعمل دون إنترنت</div>
+        <div class="drawer-head-sub">الإصدار 1.4.4 • يعمل دون إنترنت</div>
       </div>
       <button class="drawer-close" id="btnCloseDrawer" aria-label="إغلاق القائمة">×</button>
     </div>
@@ -938,6 +938,7 @@
 
       <div class="drawer-divider"></div>
       <div class="drawer-group-label">التحديثات والتعريف</div>
+      <button class="drawer-item" id="drawerSourcesBtn"><span class="drawer-ico">▣</span><span>المصادر والمراجع المعتمدة</span></button>
       <button class="drawer-item" id="drawerWhatsNewBtn"><span class="drawer-ico">✧</span><span>الجديد والتحديثات</span></button>
       <button class="drawer-item" id="drawerAboutBtn"><span class="drawer-ico">◈</span><span>حول البرنامج</span></button>
     </div>
@@ -1018,7 +1019,7 @@
       </div>
       <div style="width:58px; height:58px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#0f4c3a,#176b52); color:#f2d179; display:grid; place-items:center; font-size:26px; font-weight:800;">۞</div>
       <h3 style="font-size:1.22rem; margin:0 0 4px; color:var(--primary);">صلّوا كما رأيتموني أُصلّي</h3>
-      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.4.3 • يعمل دون إنترنت</div>
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.4.4 • يعمل دون إنترنت</div>
       <p style="font-size:0.9rem; color:var(--text); margin:0 0 14px; line-height:1.8;">
         موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.
       </p>
@@ -1030,11 +1031,23 @@
           <a href="tel:777759521" class="small-btn active" style="text-decoration:none;">اتصال</a>
           <a href="https://wa.me/967777759521" target="_blank" rel="noopener" class="small-btn" style="text-decoration:none;">واتساب</a>
           <button class="small-btn" id="btnCopyAboutPhone">نسخ الرقم</button>
+          <button type="button" class="small-btn" id="btnOpenSourcesFromAbout">▣ المصادر والمراجع</button>
         </div>
       </div>
       <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
         هذا البرنامج صدقةٌ جاريةٌ عنّي وعن والدي، وعن كلِّ مَن ساهم في نشره بأيِّ طريقةٍ كانت. نسأل الله أن يتقبل منا ومنكم، وأن يجعله خالصًا لوجهه الكريم.
       </div>
+    </div>
+  </div>
+
+  <!-- SOURCES MODAL -->
+  <div id="sourcesModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="color:var(--primary); font-size:1.05rem;" id="sourcesModalTitle">▣ المصادر والمراجع المعتمدة</strong>
+        <button class="icon-btn" id="btnCloseSources">×</button>
+      </div>
+      <div id="sourcesModalBody"></div>
     </div>
   </div>
 
@@ -1065,11 +1078,20 @@
 
 <script>
 /* ================= CONFIG & STATE ================= */
-const APP_VERSION = "1.4.3";
+const APP_VERSION = "1.4.4";
 const STATE_KEY = "sallu_kama_state_v1";
 const SEEN_VER_KEY = "sallu_kama_seen_ver";
 
 const CHANGELOG = [
+  {
+    version: "1.4.4",
+    label: "قسم المصادر والمراجع المعتمدة",
+    date: "ديسمبر 2026",
+    items: [
+      "إضافة نافذة مستقلة لـ «المصادر والمراجع الأساسية المعتمدة» في البرنامج تضم الكتب الستة المعتمدة بالعربية والإنجليزية.",
+      "إتاحة الوصول إليها مباشرة من القائمة الجانبية ومن داخل نافذة «حول البرنامج»."
+    ]
+  },
   {
     version: "1.4.3",
     label: "محاكاة صلاة الجنازة الكاملة",
@@ -2638,6 +2660,55 @@ function renderFavoritesView() {
 }
 
 /* ================= WHAT'S NEW & CONFIRM MODAL ================= */
+const APPROVED_SOURCES = [
+  {
+    ar: "صحيح البخاري وصحيح مسلم (أصح كتب السنة).",
+    en: "Sahih al-Bukhari and Sahih Muslim (the two most authentic books of the Sunnah)."
+  },
+  {
+    ar: "صفة صلاة النبي ﷺ من التكبير إلى التسليم — الشيخ محمد ناصر الدين الألباني.",
+    en: "Sifat Salat al-Nabi ﷺ (The Prophet's Prayer Described) — Shaykh Muhammad Nasir al-Din al-Albani."
+  },
+  {
+    ar: "زاد المعاد في هدي خير العباد — الإمام ابن قيم الجوزية.",
+    en: "Zad al-Ma'ad fi Hady Khayr al-'Ibad — Imam Ibn Qayyim al-Jawziyyah."
+  },
+  {
+    ar: "كيفية صلاة النبي ﷺ — الشيخ عبد العزيز بن باز.",
+    en: "Kayfiyyat Salat al-Nabi ﷺ (How the Prophet ﷺ Prayed) — Shaykh 'Abd al-'Aziz ibn Baz."
+  },
+  {
+    ar: "الشرح الممتع على زاد المستقنع — الشيخ محمد بن صالح العثيمين.",
+    en: "Al-Sharh al-Mumti' 'ala Zad al-Mustaqni' — Shaykh Muhammad ibn Salih al-'Uthaymin."
+  },
+  {
+    ar: "السنن الأربعة (أبو داود، الترمذي، النسائي، ابن ماجه) ومسند الإمام أحمد.",
+    en: "The Four Sunan (Abu Dawud, al-Tirmidhi, al-Nasa'i, Ibn Majah) and Musnad Imam Ahmad."
+  }
+];
+
+function openSources() {
+  const isEn = state.lang === "en";
+  document.getElementById("sourcesModalTitle").textContent = isEn
+    ? "▣ Approved Sources & References"
+    : "▣ المصادر والمراجع الأساسية المعتمدة";
+  document.getElementById("sourcesModalBody").innerHTML = `
+    <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-muted); line-height:1.65;">
+      ${isEn
+        ? "Primary classical and contemporary scholarly references relied upon across this application:"
+        : "المصادر والمراجع العلمية الأساسية المعتمدة في توثيق النصوص والأدلة والأحكام داخل البرنامج:"}
+    </p>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      ${APPROVED_SOURCES.map((s, idx) => `
+        <div style="border:1px solid var(--border); background:var(--surface-2); border-radius:12px; padding:11px 13px; display:flex; align-items:flex-start; gap:10px;">
+          <span style="width:26px; height:26px; border-radius:8px; flex-shrink:0; display:grid; place-items:center; background:var(--primary-soft); color:var(--primary); font-weight:800; font-size:0.82rem;">${idx + 1}</span>
+          <span style="font-size:0.9rem; line-height:1.7; color:var(--text);">${isEn ? s.en : s.ar}</span>
+        </div>`).join("")}
+    </div>
+  `;
+  document.getElementById("sourcesModal").classList.add("open");
+}
+
 function openWhatsNew() {
   document.getElementById("whatsNewBody").innerHTML = CHANGELOG.map(c => `
     <div style="border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:8px;">
@@ -2766,6 +2837,14 @@ document.getElementById("drawerThemeBtn").addEventListener("click", () => {
   state.dark = !state.dark; saveState(); applyPrefs();
   showToast(state.dark ? "تم تفعيل الوضع الليلي" : "تم تفعيل الوضع النهاري");
 });
+const _dsb = document.getElementById("drawerSourcesBtn");
+if (_dsb) _dsb.addEventListener("click", () => { closeDrawer(); openSources(); });
+const _bcs = document.getElementById("btnCloseSources");
+if (_bcs) _bcs.addEventListener("click", () => document.getElementById("sourcesModal").classList.remove("open"));
+const _sm = document.getElementById("sourcesModal");
+if (_sm) _sm.addEventListener("click", (e) => { if (e.target === _sm) _sm.classList.remove("open"); });
+const _osfa = document.getElementById("btnOpenSourcesFromAbout");
+if (_osfa) _osfa.addEventListener("click", () => { closeAbout(); openSources(); });
 document.getElementById("drawerWhatsNewBtn").addEventListener("click", () => {
   closeDrawer(); openWhatsNew();
 });
@@ -2793,7 +2872,7 @@ const I18N_UI = {
     brand: "صلّوا كما رأيتموني أُصلّي",
     langBtn: "EN",
     drawerLang: "Language: English",
-    drawerSub: "الإصدار 1.4.3 • يعمل دون إنترنت",
+    drawerSub: "الإصدار 1.4.4 • يعمل دون إنترنت",
     drawerFoot: "إعداد وتنسيق: أبو مالك هاشم بلقصير الحضرمي",
     nav: { viewHome: "الرئيسية", viewSteps: "المراحل", viewTypes: "الصلوات", viewAdhkar: "الأذكار", viewSearch: "البحث" },
     drawerGroups: ["الأقسام التعليمية", "أدوات ومزايا", "التحديثات والتعريف"],
@@ -2807,6 +2886,7 @@ const I18N_UI = {
       viewSearch: "البحث الشامل",
       viewFavorites: "المفضلة والنسخ الاحتياطي",
       drawerThemeBtn: "تبديل الوضع الليلي / النهاري",
+      drawerSourcesBtn: "المصادر والمراجع المعتمدة",
       drawerWhatsNewBtn: "الجديد والتحديثات",
       drawerAboutBtn: "حول البرنامج"
     },
@@ -2817,7 +2897,7 @@ const I18N_UI = {
     modeBeg: "◈ الوضع المبسّط للمبتدئين",
     modeSch: "✦ الوضع العلمي المفصّل",
     aboutTitle: "◈ حول البرنامج",
-    aboutVer: "الإصدار 1.4.3 • يعمل دون إنترنت",
+    aboutVer: "الإصدار 1.4.4 • يعمل دون إنترنت",
     aboutDesc: "موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.",
     aboutRole: "المنسّق وصاحب الفكرة",
     aboutName: "أبو مالك هاشم بلقصير الحضرمي",
@@ -2850,6 +2930,7 @@ const I18N_UI = {
       viewSearch: "Global Search",
       viewFavorites: "Favorites & Backup",
       drawerThemeBtn: "Toggle Dark / Light Mode",
+      drawerSourcesBtn: "Approved Sources & References",
       drawerWhatsNewBtn: "What's New & Updates",
       drawerAboutBtn: "About the App"
     },
@@ -2860,7 +2941,7 @@ const I18N_UI = {
     modeBeg: "◈ Simplified (Beginners)",
     modeSch: "✦ Detailed Scholarly Mode",
     aboutTitle: "◈ About the App",
-    aboutVer: "Version 1.4.3 • Works Offline",
+    aboutVer: "Version 1.4.4 • Works Offline",
     aboutDesc: "A comprehensive scientific and practical encyclopedia of our Prophet Muhammad's prayer ﷺ from Takbir to Taslim, grounded in authentic evidence from the Quran and Sunnah. Features Beginner and Detailed Scholarly modes, 10 prayer types, 60 verified Adhkar formulas, and Chair Prayer rules with fully head-obscured illustrations.",
     aboutRole: "Coordinator & Concept Creator",
     aboutName: "Abu Malik Hashim Balqaseer Al-Hadrami",
