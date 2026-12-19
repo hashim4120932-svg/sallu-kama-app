@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.hashim.sallukama.twa",
+        "sha256_cert_fingerprints": ["25:BE:5F:56:10:D0:06:42:9D:A0:1F:D4:74:D6:0A:D2:E5:86:41:19:3B:E1:17:D6:33:9E:BA:3E:5D:1C:84:44"]
+      }
+    }]
