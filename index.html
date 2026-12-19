@@ -878,6 +878,10 @@
       <h2 id="simPageTitle" style="margin:0; font-size:1.02rem;">محاكاة ركعتين بالصوت والحركة</h2>
     </div>
     <div class="card" style="padding:12px;">
+      <div class="mode-switch" style="margin-bottom:10px;" id="simModeSwitch">
+        <button type="button" class="mode-btn active" id="simTabRakah">◈ ركعتان كاملتان</button>
+        <button type="button" class="mode-btn" id="simTabJanazah">✦ صلاة الجنازة</button>
+      </div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
         <span class="pill primary" id="simRakahBadge">الركعة الأولى</span>
         <span class="pill gold" id="simStepCountBadge">1 / 21</span>
@@ -910,7 +914,7 @@
     <div class="drawer-head">
       <div>
         <div class="drawer-head-title">صلّوا كما رأيتموني أُصلّي</div>
-        <div class="drawer-head-sub">الإصدار 1.4.2 • يعمل دون إنترنت</div>
+        <div class="drawer-head-sub">الإصدار 1.4.3 • يعمل دون إنترنت</div>
       </div>
       <button class="drawer-close" id="btnCloseDrawer" aria-label="إغلاق القائمة">×</button>
     </div>
@@ -1014,7 +1018,7 @@
       </div>
       <div style="width:58px; height:58px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#0f4c3a,#176b52); color:#f2d179; display:grid; place-items:center; font-size:26px; font-weight:800;">۞</div>
       <h3 style="font-size:1.22rem; margin:0 0 4px; color:var(--primary);">صلّوا كما رأيتموني أُصلّي</h3>
-      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.4.2 • يعمل دون إنترنت</div>
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.4.3 • يعمل دون إنترنت</div>
       <p style="font-size:0.9rem; color:var(--text); margin:0 0 14px; line-height:1.8;">
         موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.
       </p>
@@ -1061,11 +1065,21 @@
 
 <script>
 /* ================= CONFIG & STATE ================= */
-const APP_VERSION = "1.4.2";
+const APP_VERSION = "1.4.3";
 const STATE_KEY = "sallu_kama_state_v1";
 const SEEN_VER_KEY = "sallu_kama_seen_ver";
 
 const CHANGELOG = [
+  {
+    version: "1.4.3",
+    label: "محاكاة صلاة الجنازة الكاملة",
+    date: "ديسمبر 2026",
+    items: [
+      "إضافة محاكاة كاملة متحركة لصلاة الجنازة من تكبيرة الإحرام حتى التسليم بصوت واضح بالعربية والإنجليزية (التكبيرات الأربع، الفاتحة، الصلاة الإبراهيمية، الدعاء للميت وللمسلمين، والتسليمتان مع حركة الرأس والطمس الكامل).",
+      "إضافة شريط تبديل داخل شاشة المحاكاة بين «ركعتان كاملتان» و«صلاة الجنازة».",
+      "إضافة زر مباشر لتشغيل محاكاة صلاة الجنازة داخل صفحة تفاصيل صلاة الجنازة."
+    ]
+  },
   {
     version: "1.4.2",
     label: "تفعيل أقسام أنواع الصلوات",
@@ -1855,13 +1869,15 @@ function openTypeDetail(key) {
         <div class="evidence-box"><strong>${isEn ? "Sources & Evidence:" : "المرجع والأدلة:"}</strong> ${t.source}</div>
         ${isSch ? schNote : ""}
         ${key === "marid" ? `<button class="btn-primary" style="margin-top:10px; width:100%; justify-content:center;" id="btnGoChairFromMarid">▣ فتح البحث المفصّل بالصور: الصلاة على الكرسي وموضعه في الصف</button>` : ""}
-        ${key === "janazah" ? renderDhikrCardHTML(ADHKAR_DATA.find(a => a.id === "sp_jan1")) : ""}
+        ${key === "janazah" ? `<button type="button" class="btn-primary" style="margin:10px 0; width:100%; justify-content:center;" id="btnGoJanazahSim">${isEn ? "✦ Launch Guided Janazah Prayer Simulator" : "✦ تشغيل محاكاة صلاة الجنازة بالصوت والحركة"}</button>${renderDhikrCardHTML(ADHKAR_DATA.find(a => a.id === "sp_jan1"))}` : ""}
         ${key === "nawafil" ? renderDhikrCardHTML(ADHKAR_DATA.find(a => a.id === "sp_isk1")) : ""}
       </div>`;
     bindDhikrButtons(document.getElementById("typeDetailContent"));
   }
   const gcm = document.getElementById("btnGoChairFromMarid");
   if (gcm) gcm.addEventListener("click", () => navTo("viewChair"));
+  const gjs = document.getElementById("btnGoJanazahSim");
+  if (gjs) gjs.addEventListener("click", () => { stopSimAudio(); simType = "janazah"; simIdx = 0; renderSimView(); navTo("viewSim"); });
   const tb = document.getElementById("typeModeBeg");
   const ts = document.getElementById("typeModeSch");
   if (tb) tb.addEventListener("click", () => { state.mode = "beginner"; saveState(); applyPrefs(); openTypeDetail(key); });
@@ -2777,7 +2793,7 @@ const I18N_UI = {
     brand: "صلّوا كما رأيتموني أُصلّي",
     langBtn: "EN",
     drawerLang: "Language: English",
-    drawerSub: "الإصدار 1.4.2 • يعمل دون إنترنت",
+    drawerSub: "الإصدار 1.4.3 • يعمل دون إنترنت",
     drawerFoot: "إعداد وتنسيق: أبو مالك هاشم بلقصير الحضرمي",
     nav: { viewHome: "الرئيسية", viewSteps: "المراحل", viewTypes: "الصلوات", viewAdhkar: "الأذكار", viewSearch: "البحث" },
     drawerGroups: ["الأقسام التعليمية", "أدوات ومزايا", "التحديثات والتعريف"],
@@ -2801,7 +2817,7 @@ const I18N_UI = {
     modeBeg: "◈ الوضع المبسّط للمبتدئين",
     modeSch: "✦ الوضع العلمي المفصّل",
     aboutTitle: "◈ حول البرنامج",
-    aboutVer: "الإصدار 1.4.2 • يعمل دون إنترنت",
+    aboutVer: "الإصدار 1.4.3 • يعمل دون إنترنت",
     aboutDesc: "موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.",
     aboutRole: "المنسّق وصاحب الفكرة",
     aboutName: "أبو مالك هاشم بلقصير الحضرمي",
@@ -2844,7 +2860,7 @@ const I18N_UI = {
     modeBeg: "◈ Simplified (Beginners)",
     modeSch: "✦ Detailed Scholarly Mode",
     aboutTitle: "◈ About the App",
-    aboutVer: "Version 1.4.2 • Works Offline",
+    aboutVer: "Version 1.4.3 • Works Offline",
     aboutDesc: "A comprehensive scientific and practical encyclopedia of our Prophet Muhammad's prayer ﷺ from Takbir to Taslim, grounded in authentic evidence from the Quran and Sunnah. Features Beginner and Detailed Scholarly modes, 10 prayer types, 60 verified Adhkar formulas, and Chair Prayer rules with fully head-obscured illustrations.",
     aboutRole: "Coordinator & Concept Creator",
     aboutName: "Abu Malik Hashim Balqaseer Al-Hadrami",
@@ -3497,6 +3513,133 @@ const SIM_STEPS = [
     hintAr: "التفت برأسك يسارًا حتى يُرى بياض خدك الأيسر. تقبّل الله طاعتكم!", hintEn: "Turn your head clearly to your left shoulder. May Allah accept your prayer!" }
 ];
 
+const JANAZAH_STEPS = [
+  {
+    "badgeAr": "التكبيرة الأولى",
+    "badgeEn": "1st Takbir",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "التكبيرة الأولى (تكبيرة الإحرام)",
+    "titleEn": "1st Takbir (Takbirat al-Ihram)",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "استقبل القبلة، وانوِ الصلاة على الجنازة، وارفع يديك حذو منكبيك أو شحمتي أذنيك (يقف الإمام عند رأس الرجل ووسط المرأة).",
+    "hintEn": "Face the Qiblah with intention for Janazah prayer and raise your hands to shoulder or earlobe level (Imam stands at the head of a man and middle of a woman)."
+  },
+  {
+    "badgeAr": "بعد الأولى",
+    "badgeEn": "After 1st Takbir",
+    "pose": "hands_chest",
+    "audio": "sim_fatihah",
+    "titleAr": "قراءة سورة الفاتحة",
+    "titleEn": "Reciting Surah al-Fatihah",
+    "ar": "﴿بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ... وَلَا الضَّالِّينَ﴾ آمِينَ",
+    "en": "In the name of Allah, the Most Gracious, the Most Merciful. All praise is due to Allah, Lord of the worlds... Guide us to the straight path. Ameen.",
+    "hintAr": "ضع اليمنى على اليسرى على صدرك واقرأ الفاتحة سرًا (ولا ركوع ولا سجود في صلاة الجنازة).",
+    "hintEn": "Place right hand over left on your chest and recite Surah al-Fatihah silently (there is no Ruku' or Sujud in Janazah prayer)."
+  },
+  {
+    "badgeAr": "التكبيرة الثانية",
+    "badgeEn": "2nd Takbir",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "التكبيرة الثانية",
+    "titleEn": "2nd Takbir",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "كبّر رافعًا يديك ثم أعدهما على صدرك للصلاة على النبي ﷺ.",
+    "hintEn": "Raise your hands with Takbir, then place them back on your chest to send blessings upon the Prophet ﷺ."
+  },
+  {
+    "badgeAr": "بعد الثانية",
+    "badgeEn": "After 2nd Takbir",
+    "pose": "hands_chest",
+    "audio": "sc_tashahhud_last_1",
+    "titleAr": "الصلاة الإبراهيمية",
+    "titleEn": "Salawat Ibrahimiyyah",
+    "ar": "«اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ»",
+    "en": "O Allah, send prayers upon Muhammad and upon the family of Muhammad, as You sent prayers upon Ibrahim and upon the family of Ibrahim; indeed, You are Praiseworthy and Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim; indeed, You are Praiseworthy and Glorious.",
+    "hintAr": "تُقال سرًا كما في التشهد الأخير من الصلاة (ويجوز أي صيغة صحيحة ثابتة).",
+    "hintEn": "Recite silently just like in the final Tashahhud (any authentic wording is valid)."
+  },
+  {
+    "badgeAr": "التكبيرة الثالثة",
+    "badgeEn": "3rd Takbir",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "التكبيرة الثالثة",
+    "titleEn": "3rd Takbir",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "كبّر رافعًا يديك ثم أخلص الدعاء للميت.",
+    "hintEn": "Raise your hands with Takbir, then offer sincere supplication for the deceased."
+  },
+  {
+    "badgeAr": "بعد الثالثة",
+    "badgeEn": "After 3rd Takbir",
+    "pose": "hands_chest",
+    "audio": "sp_jan1",
+    "titleAr": "الدعاء المأثور للميت",
+    "titleEn": "Supplication for the Deceased",
+    "ar": "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الْأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ، وَزَوْجًا خَيْرًا مِنْ زَوْجِهِ، وَأَدْخِلْهُ الْجَنَّةَ وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ.",
+    "en": "O Allah, forgive him and have mercy on him, grant him well-being and pardon him, honor his resting place and widen his grave, wash him with water, snow, and hail, cleanse him of sins as a white garment is cleansed of filth, give him a home better than his home, a family better than his family, admit him to Paradise, and protect him from the punishment of the grave and the Hellfire.",
+    "hintAr": "دعاء ثابت في صحيح مسلم (963) — يُقال سرًا (ويُؤنَّث الضمير إن كانت أنثى).",
+    "hintEn": "Authentic supplication from Sahih Muslim (963), recited silently (adjust pronouns for a female deceased)."
+  },
+  {
+    "badgeAr": "التكبيرة الرابعة",
+    "badgeEn": "4th Takbir",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "التكبيرة الرابعة",
+    "titleEn": "4th Takbir",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "كبّر رافعًا يديك، وبعدها يُسكت قليلًا أو يُدعى للميت وللمسلمين جميعًا.",
+    "hintEn": "Raise your hands with Takbir; pause briefly or recite a general supplication for the deceased and all Muslims."
+  },
+  {
+    "badgeAr": "بعد الرابعة",
+    "badgeEn": "After 4th Takbir",
+    "pose": "hands_chest",
+    "audio": "sp_jan2",
+    "titleAr": "الدعاء الجامع للمسلمين",
+    "titleEn": "General Supplication",
+    "ar": "اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا، اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ، وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ.",
+    "en": "O Allah, forgive our living and our dead, those present and those absent, our young and our old, our males and our females. O Allah, whomever of us You keep alive, keep him alive upon Islam; and whomever of us You take away, take him away upon faith.",
+    "hintAr": "دعاء مأثور مستحب بعد التكبيرة الرابعة (ويجوز الوقوف قليلًا ثم التسليم مباشرة).",
+    "hintEn": "Recommended supplication after the 4th Takbir (a brief silence before Taslim is also permissible)."
+  },
+  {
+    "badgeAr": "التسليمة الأولى",
+    "badgeEn": "1st Taslim (Right)",
+    "pose": "taslim_right",
+    "animClass": "turn-right",
+    "audio": "sc_taslim_1",
+    "titleAr": "التسليمة الأولى عن اليمين",
+    "titleEn": "1st Taslim to the Right",
+    "ar": "«السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ»",
+    "en": "Peace and mercy of Allah be upon you.",
+    "hintAr": "التفت برأسك إلى اليمين. ثبت الاقتصار على تسليمة واحدة عن اليمين في صلاة الجنازة.",
+    "hintEn": "Turn your head to the right. One Taslim to the right is authentically established for Janazah prayer."
+  },
+  {
+    "badgeAr": "التسليمة الثانية",
+    "badgeEn": "2nd Taslim (Left)",
+    "pose": "taslim_left",
+    "animClass": "turn-left",
+    "audio": "sc_taslim_2",
+    "titleAr": "التسليمة الثانية عن اليسار",
+    "titleEn": "2nd Taslim to the Left",
+    "ar": "«السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ»",
+    "en": "Peace and mercy of Allah be upon you.",
+    "hintAr": "التفت برأسك إلى اليسار (ثبتت تسليمة واحدة عن اليمين كما وردت التسليمتان عند جمع من أهل العلم). تقبّل الله صلاتكم ورحم موتى المسلمين.",
+    "hintEn": "Turn your head to the left (both one Taslim and two Taslims are recognized scholarly positions). May Allah have mercy on the deceased."
+  }
+];
+
+let simType = "rakah"; // rakah | janazah
+function getActiveSimSteps() { return simType === "janazah" ? JANAZAH_STEPS : SIM_STEPS; }
 let simIdx = 0;
 let simPlayingAll = false;
 let simAudio = null;
@@ -3514,12 +3657,23 @@ function stopSimAudio() {
 
 function renderSimView() {
   const isEn = state.lang === "en";
-  const step = SIM_STEPS[simIdx] || SIM_STEPS[0];
+  const steps = getActiveSimSteps();
+  if (simIdx >= steps.length) simIdx = 0;
+  const step = steps[simIdx] || steps[0];
+  const isJan = simType === "janazah";
+  const tR = document.getElementById("simTabRakah");
+  const tJ = document.getElementById("simTabJanazah");
+  if (tR) { tR.classList.toggle("active", !isJan); tR.textContent = isEn ? "◈ 2 Rak'ahs" : "◈ ركعتان كاملتان"; }
+  if (tJ) { tJ.classList.toggle("active", isJan); tJ.textContent = isEn ? "✦ Janazah Prayer" : "✦ صلاة الجنازة"; }
   document.getElementById("simBackBtn").textContent = isEn ? "← Home" : "→ الرئيسية";
-  document.getElementById("simPageTitle").textContent = isEn ? "2-Rak'ah Guided Prayer" : "محاكاة ركعتين بالصوت والحركة";
-  document.getElementById("simRakahBadge").textContent = isEn ? `Rak'ah ${step.rakah}` : (step.rakah === 1 ? "الركعة الأولى" : "الركعة الثانية");
-  document.getElementById("simStepCountBadge").textContent = `${simIdx + 1} / ${SIM_STEPS.length}`;
-  document.getElementById("simProgressFill").style.width = `${Math.round(((simIdx + 1) / SIM_STEPS.length) * 100)}%`;
+  document.getElementById("simPageTitle").textContent = isJan
+    ? (isEn ? "Funeral Prayer (Janazah) Simulator" : "محاكاة صلاة الجنازة بالصوت والحركة")
+    : (isEn ? "2-Rak'ah Guided Prayer" : "محاكاة ركعتين بالصوت والحركة");
+  document.getElementById("simRakahBadge").textContent = isJan
+    ? (isEn ? step.badgeEn : step.badgeAr)
+    : (isEn ? `Rak'ah ${step.rakah}` : (step.rakah === 1 ? "الركعة الأولى" : "الركعة الثانية"));
+  document.getElementById("simStepCountBadge").textContent = `${simIdx + 1} / ${steps.length}`;
+  document.getElementById("simProgressFill").style.width = `${Math.round(((simIdx + 1) / steps.length) * 100)}%`;
   const pw = document.getElementById("simPoseWrap"); pw.className = "sim-pose-wrap" + (step.animClass ? " " + step.animClass : ""); pw.innerHTML = getPoseIllustration(step.pose, isEn ? step.titleEn : step.titleAr);
   document.getElementById("simCaption").textContent = isEn
     ? "Full-head-obscured illustration — transitions automatically with audio"
@@ -3538,7 +3692,7 @@ function renderSimView() {
     : (isEn ? "▶ Play All" : "▶ تشغيل الكل");
   document.getElementById("simTimelineLabel").textContent = isEn ? "Jump to any step:" : "اختر أي مرحلة للانتقال إليها مباشرة:";
   const tl = document.getElementById("simTimeline");
-  tl.innerHTML = SIM_STEPS.map((st, i) =>
+  tl.innerHTML = steps.map((st, i) =>
     `<button class="sim-step-chip ${i === simIdx ? "active" : (i < simIdx ? "done" : "")}" data-sim-jump="${i}">${i + 1}. ${isEn ? st.titleEn.split(" (")[0] : st.titleAr.split(" (")[0]}</button>`
   ).join("");
   tl.querySelectorAll("[data-sim-jump]").forEach(b => {
@@ -3556,7 +3710,8 @@ function playCurrentSimStep() {
   stopDhikrAudio();
   if (simAudio) { try { simAudio.pause(); simAudio.currentTime = 0; } catch(e){} simAudio = null; }
   const isEn = state.lang === "en";
-  const step = SIM_STEPS[simIdx];
+  const steps = getActiveSimSteps();
+  const step = steps[simIdx];
   if (!step) { stopSimAudio(); return; }
   const src = `./audio/${step.audio}_${isEn ? "en" : "ar"}.mp3`;
   const stg = document.getElementById("simStageBox");
@@ -3566,7 +3721,7 @@ function playCurrentSimStep() {
     simAudio = a;
     a.onended = () => {
       if (!simPlayingAll) { if (stg) stg.classList.remove("playing"); return; }
-      if (simIdx < SIM_STEPS.length - 1) {
+      if (simIdx < steps.length - 1) {
         simTimer = setTimeout(() => {
           if (!simPlayingAll) return;
           simIdx++;
@@ -3575,7 +3730,7 @@ function playCurrentSimStep() {
         }, 700);
       } else {
         stopSimAudio();
-        showToast(isEn ? "Two rak'ahs completed!" : "اكتملت الركعتان — تقبّل الله طاعتكم ✓");
+        showToast(simType === "janazah" ? (isEn ? "Janazah prayer completed!" : "اكتملت صلاة الجنازة — رحم الله موتى المسلمين ✓") : (isEn ? "Two rak'ahs completed!" : "اكتملت الركعتان — تقبّل الله طاعتكم ✓"));
       }
     };
     a.onerror = () => { stopSimAudio(); showToast(isEn ? "Audio file unavailable" : "تعذّر تشغيل المقطع الصوتي"); };
@@ -3585,7 +3740,11 @@ function playCurrentSimStep() {
 }
 
 const _btnHomeSim = document.getElementById("btnHomeSim");
-if (_btnHomeSim) _btnHomeSim.addEventListener("click", () => { renderSimView(); navTo("viewSim"); });
+if (_btnHomeSim) _btnHomeSim.addEventListener("click", () => { simType = "rakah"; simIdx = 0; stopSimAudio(); renderSimView(); navTo("viewSim"); });
+const _simTabRakah = document.getElementById("simTabRakah");
+const _simTabJanazah = document.getElementById("simTabJanazah");
+if (_simTabRakah) _simTabRakah.addEventListener("click", () => { stopSimAudio(); simType = "rakah"; simIdx = 0; renderSimView(); });
+if (_simTabJanazah) _simTabJanazah.addEventListener("click", () => { stopSimAudio(); simType = "janazah"; simIdx = 0; renderSimView(); });
 const _simPlayBtn = document.getElementById("simPlayBtn");
 if (_simPlayBtn) _simPlayBtn.addEventListener("click", () => {
   if (simPlayingAll) { stopSimAudio(); renderSimView(); }
@@ -3600,7 +3759,7 @@ if (_simPrevBtn) _simPrevBtn.addEventListener("click", () => {
 });
 const _simNextBtn = document.getElementById("simNextBtn");
 if (_simNextBtn) _simNextBtn.addEventListener("click", () => {
-  if (simIdx < SIM_STEPS.length - 1) simIdx++;
+  if (simIdx < getActiveSimSteps().length - 1) simIdx++;
   const wp = simPlayingAll;
   renderSimView();
   if (wp) playCurrentSimStep();
