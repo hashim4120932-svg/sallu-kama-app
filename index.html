@@ -246,6 +246,32 @@
     .small-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .small-btn.gold { background: var(--gold-soft); color: var(--gold); border-color: rgba(184,142,34,0.4); }
 
+    /* Prayer Types List Row */
+    .list-row {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px 14px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; width: 100%; text-align: right; color: var(--text);
+      font: inherit; transition: 0.15s; box-shadow: var(--shadow);
+    }
+    html[dir="ltr"] .list-row { text-align: left; }
+    .list-row:hover, .list-row:active { border-color: var(--gold); background: var(--surface-2); transform: translateY(-1px); }
+    .list-row .num {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.95rem;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .list-row .info {
+      flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;
+    }
+    .list-row .info strong {
+      display: block; font-size: 0.96rem; font-weight: 800; color: var(--primary); line-height: 1.4;
+    }
+    .list-row .info span {
+      display: block; font-size: 0.84rem; color: var(--text-muted); line-height: 1.55;
+    }
+    .list-row .pill { flex-shrink: 0; white-space: nowrap; }
+
     /* Stage Row */
     .stage-row {
       background: var(--surface); border: 1px solid var(--border);
@@ -884,7 +910,7 @@
     <div class="drawer-head">
       <div>
         <div class="drawer-head-title">صلّوا كما رأيتموني أُصلّي</div>
-        <div class="drawer-head-sub">الإصدار 1.4.1 • يعمل دون إنترنت</div>
+        <div class="drawer-head-sub">الإصدار 1.4.2 • يعمل دون إنترنت</div>
       </div>
       <button class="drawer-close" id="btnCloseDrawer" aria-label="إغلاق القائمة">×</button>
     </div>
@@ -988,7 +1014,7 @@
       </div>
       <div style="width:58px; height:58px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#0f4c3a,#176b52); color:#f2d179; display:grid; place-items:center; font-size:26px; font-weight:800;">۞</div>
       <h3 style="font-size:1.22rem; margin:0 0 4px; color:var(--primary);">صلّوا كما رأيتموني أُصلّي</h3>
-      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.4.1 • يعمل دون إنترنت</div>
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.4.2 • يعمل دون إنترنت</div>
       <p style="font-size:0.9rem; color:var(--text); margin:0 0 14px; line-height:1.8;">
         موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.
       </p>
@@ -1035,11 +1061,21 @@
 
 <script>
 /* ================= CONFIG & STATE ================= */
-const APP_VERSION = "1.4.1";
+const APP_VERSION = "1.4.2";
 const STATE_KEY = "sallu_kama_state_v1";
 const SEEN_VER_KEY = "sallu_kama_seen_ver";
 
 const CHANGELOG = [
+  {
+    version: "1.4.2",
+    label: "تفعيل أقسام أنواع الصلوات",
+    date: "ديسمبر 2026",
+    items: [
+      "إصلاح عدم استجابة أزرار أقسام الصلوات العشرة عند الضغط عليها.",
+      "تحسين تصميم بطاقات أنواع الصلوات لوضوح العنوان والوصف وعدد الركعات.",
+      "تمكين التبديل المباشر داخل كل صلاة بين «وصف مبسّط للمبتدئين» و«وصف علمي مفصّل» بمصادره وأدلته بالعربية والإنجليزية."
+    ]
+  },
   {
     version: "1.4.1",
     label: "تحسينات النصوص والسجل",
@@ -1751,7 +1787,7 @@ function renderTypesList() {
   document.getElementById("typesList").innerHTML = PRAYER_TYPES.map(t => {
     const en = isEn && TYPES_EN[t.key];
     return `
-    <button class="list-row" data-type="${t.key}">
+    <button type="button" class="list-row" data-open-type="${t.key}">
       <span class="num">✦</span>
       <span class="info"><strong>${en ? en.title : t.title}</strong><span>${en ? en.desc : t.desc}</span></span>
       <span class="pill gold">${en ? en.badge : t.badge}</span>
@@ -1766,19 +1802,26 @@ let activeWitrId = "w3a";
 function openTypeDetail(key) {
   const t = PRAYER_TYPES.find(x => x.key === key);
   if (!t) return;
-  document.getElementById("typeDetailTitle").textContent = t.title;
-  document.getElementById("typeDetailBadge").textContent = t.badge;
+  const isEn = state.lang === "en";
+  const en = isEn && TYPES_EN[t.key];
+  const dispTitle = en ? en.title : t.title;
+  const dispBadge = en ? en.badge : t.badge;
+  const dispDesc = en ? en.desc : t.desc;
+  const dispDetails = en ? en.details : t.details;
+
+  document.getElementById("typeDetailTitle").textContent = dispTitle;
+  document.getElementById("typeDetailBadge").textContent = dispBadge;
 
   const isSch = state.mode === "scholarly";
   const schNote = SCHOLARLY_TYPES[key] ? `
     <div class="variation-box" style="margin-top:12px;">
-      <strong style="display:block; color:var(--gold); margin-bottom:4px;">✦ التحقيق العلمي والتفصيل الفقهي (${t.title}):</strong>
+      <strong style="display:block; color:var(--gold); margin-bottom:4px;">${isEn ? `✦ Scholarly Analysis & Fiqh Details (${dispTitle}):` : `✦ التحقيق العلمي والتفصيل الفقهي (${dispTitle}):`}</strong>
       ${SCHOLARLY_TYPES[key]}
     </div>` : "";
   const inlineTypeToggle = `
     <div class="mode-switch" style="margin-bottom:10px;">
-      <button class="mode-btn ${!isSch ? "active" : ""}" id="typeModeBeg">◈ مبسّط للمبتدئين</button>
-      <button class="mode-btn ${isSch ? "active" : ""}" id="typeModeSch">✦ علمي مفصّل</button>
+      <button class="mode-btn ${!isSch ? "active" : ""}" id="typeModeBeg">${isEn ? "◈ Beginner Overview" : "◈ مبسّط للمبتدئين"}</button>
+      <button class="mode-btn ${isSch ? "active" : ""}" id="typeModeSch">${isEn ? "✦ Scholarly Detailed" : "✦ علمي مفصّل"}</button>
     </div>`;
 
   if (key === "witr") {
@@ -1805,11 +1848,11 @@ function openTypeDetail(key) {
     document.getElementById("typeDetailContent").innerHTML = `
       <div class="card">
         ${inlineTypeToggle}
-        <p style="margin:0 0 10px; font-size:0.93rem;">${t.desc}</p>
-        <ul style="margin:0 0 12px; padding-right:18px; font-size:0.9rem; line-height:1.85;">
-          ${t.details.map(d => `<li>${d}</li>`).join("")}
+        <p style="margin:0 0 10px; font-size:0.93rem;">${dispDesc}</p>
+        <ul style="margin:0 0 12px; padding-${isEn ? "left" : "right"}:18px; font-size:0.9rem; line-height:1.85;">
+          ${dispDetails.map(d => `<li>${d}</li>`).join("")}
         </ul>
-        <div class="evidence-box"><strong>المرجع والأدلة:</strong> ${t.source}</div>
+        <div class="evidence-box"><strong>${isEn ? "Sources & Evidence:" : "المرجع والأدلة:"}</strong> ${t.source}</div>
         ${isSch ? schNote : ""}
         ${key === "marid" ? `<button class="btn-primary" style="margin-top:10px; width:100%; justify-content:center;" id="btnGoChairFromMarid">▣ فتح البحث المفصّل بالصور: الصلاة على الكرسي وموضعه في الصف</button>` : ""}
         ${key === "janazah" ? renderDhikrCardHTML(ADHKAR_DATA.find(a => a.id === "sp_jan1")) : ""}
@@ -2734,7 +2777,7 @@ const I18N_UI = {
     brand: "صلّوا كما رأيتموني أُصلّي",
     langBtn: "EN",
     drawerLang: "Language: English",
-    drawerSub: "الإصدار 1.4.1 • يعمل دون إنترنت",
+    drawerSub: "الإصدار 1.4.2 • يعمل دون إنترنت",
     drawerFoot: "إعداد وتنسيق: أبو مالك هاشم بلقصير الحضرمي",
     nav: { viewHome: "الرئيسية", viewSteps: "المراحل", viewTypes: "الصلوات", viewAdhkar: "الأذكار", viewSearch: "البحث" },
     drawerGroups: ["الأقسام التعليمية", "أدوات ومزايا", "التحديثات والتعريف"],
@@ -2758,7 +2801,7 @@ const I18N_UI = {
     modeBeg: "◈ الوضع المبسّط للمبتدئين",
     modeSch: "✦ الوضع العلمي المفصّل",
     aboutTitle: "◈ حول البرنامج",
-    aboutVer: "الإصدار 1.4.1 • يعمل دون إنترنت",
+    aboutVer: "الإصدار 1.4.2 • يعمل دون إنترنت",
     aboutDesc: "موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.",
     aboutRole: "المنسّق وصاحب الفكرة",
     aboutName: "أبو مالك هاشم بلقصير الحضرمي",
@@ -2801,7 +2844,7 @@ const I18N_UI = {
     modeBeg: "◈ Simplified (Beginners)",
     modeSch: "✦ Detailed Scholarly Mode",
     aboutTitle: "◈ About the App",
-    aboutVer: "Version 1.4.1 • Works Offline",
+    aboutVer: "Version 1.4.2 • Works Offline",
     aboutDesc: "A comprehensive scientific and practical encyclopedia of our Prophet Muhammad's prayer ﷺ from Takbir to Taslim, grounded in authentic evidence from the Quran and Sunnah. Features Beginner and Detailed Scholarly modes, 10 prayer types, 60 verified Adhkar formulas, and Chair Prayer rules with fully head-obscured illustrations.",
     aboutRole: "Coordinator & Concept Creator",
     aboutName: "Abu Malik Hashim Balqaseer Al-Hadrami",
