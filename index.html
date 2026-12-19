@@ -468,7 +468,100 @@
     .drawer-head { background: linear-gradient(135deg, var(--primary), var(--primary-light, #176b52)); }
     .toast { background: var(--primary); }
 
-  </style>
+  
+/* ================= 2-RAKAH INTERACTIVE SIMULATOR ================= */
+@keyframes simPoseFade {
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes simActiveGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(15, 76, 58, 0.22); }
+  50% { box-shadow: 0 0 0 10px rgba(15, 76, 58, 0); }
+}
+.sim-stage {
+  background: var(--surface-alt, #f1ede2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.sim-stage.playing {
+  animation: simActiveGlow 2.4s ease-in-out infinite;
+  border-color: var(--primary);
+}
+.sim-pose-wrap img {
+  max-width: 100%;
+  max-height: 245px;
+  border-radius: 12px;
+  object-fit: contain;
+  animation: simPoseFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sim-progress-bar {
+  height: 8px;
+  background: rgba(15,76,58,0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0 10px;
+}
+.sim-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--gold, #b88e22));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.sim-controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.sim-ctrl-btn {
+  border: 1px solid var(--border);
+  background: var(--card-bg, #fff);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sim-ctrl-btn.primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.sim-timeline {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+}
+.sim-step-chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--card-bg, #fff);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sim-step-chip.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  font-weight: 700;
+}
+.sim-step-chip.done {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+</style>
 </head>
 <body>
 
@@ -607,7 +700,14 @@
       <div class="disclaimer-bar">
         <strong>تنبيه علمي منهجي:</strong> يعتمد هذا المشروع التأسيسي على كتب «صفة صلاة النبي ﷺ» للألباني، و«زاد المعاد» لابن القيم، و«كيفية صلاة النبي ﷺ» لابن باز، و«الشرح الممتع» لابن عثيمين، والصحيحين والسنن. الرسوم التوضيحية بلا ملامح وجه ووسيلة للشرح فقط ولا يُبنى عليها حكم شرعي مستقل، ويُعرض المحتوى للمراجعة العلمية من متخصصين قبل النشر العام.
       </div>
-    </section>
+    <button class="card" id="btnHomeSim" style="width:100%; text-align:inherit; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; border:1.5px solid var(--primary); background:linear-gradient(135deg, rgba(15,76,58,0.08), rgba(184,142,34,0.08)); margin:10px 0 12px; padding:12px 14px;">
+        <div>
+          <div style="font-weight:800; color:var(--primary); font-size:0.95rem;">▶ محاكاة صلاة ركعتين بالصوت والحركة</div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">عرض متحرك متتابع من التكبير حتى التسليم بصوت بشري واضح (عربي / إنجليزي)</div>
+        </div>
+        <span class="pill primary">تشغيل</span>
+      </button>
+  </section>
 
     <!-- 22 STEPS LIST VIEW -->
     <section id="viewSteps" class="hidden">
@@ -734,7 +834,38 @@
       <div id="chairContent"></div>
     </section>
 
-  </main>
+  
+  <section id="viewSim" class="view">
+    <div class="sub-header">
+      <button class="back-btn" data-nav="viewHome" id="simBackBtn">→ الرئيسية</button>
+      <h2 id="simPageTitle" style="margin:0; font-size:1.02rem;">محاكاة ركعتين بالصوت والحركة</h2>
+    </div>
+    <div class="card" style="padding:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+        <span class="pill primary" id="simRakahBadge">الركعة الأولى</span>
+        <span class="pill gold" id="simStepCountBadge">1 / 21</span>
+      </div>
+      <div class="sim-progress-bar"><div class="sim-progress-fill" id="simProgressFill" style="width:5%;"></div></div>
+      <div class="sim-stage" id="simStageBox">
+        <div class="sim-pose-wrap" id="simPoseWrap"></div>
+        <div id="simCaption" style="font-size:0.76rem; color:var(--text-muted); margin-top:6px;">رسم تعليمي مطموس الرأس بالكامل — يتحرك تلقائيًا مع الصوت</div>
+      </div>
+      <h3 id="simStepTitle" style="margin:0 0 6px; color:var(--primary); font-size:1rem;"></h3>
+      <div id="simArText" class="dhikr-font" dir="rtl" style="margin:4px 0 8px; text-align:right; background:rgba(15,76,58,0.04); padding:10px 12px; border-radius:10px;"></div>
+      <div id="simEnText" dir="ltr" style="display:none; font-size:0.86rem; line-height:1.6; color:var(--text); background:rgba(15,76,58,0.06); border-left:3px solid var(--primary); padding:8px 11px; border-radius:8px; margin-bottom:8px; text-align:left;"></div>
+      <div id="simHint" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;"></div>
+      <div class="sim-controls">
+        <button class="sim-ctrl-btn" id="simPrevBtn">⏮ السابق</button>
+        <button class="sim-ctrl-btn primary" id="simPlayBtn">▶ تشغيل الكل</button>
+        <button class="sim-ctrl-btn" id="simNextBtn">التالي ⏭</button>
+        <button class="sim-ctrl-btn" id="simRestartBtn">↺ إعادة</button>
+      </div>
+      <div style="font-size:0.76rem; color:var(--text-muted); margin:6px 0 4px;" id="simTimelineLabel">اختر أي مرحلة للانتقال إليها مباشرة:</div>
+      <div class="sim-timeline" id="simTimeline"></div>
+    </div>
+  </section>
+
+</main>
 
   <!-- SIDE DRAWER -->
   <div id="drawerOverlay" class="drawer-overlay"></div>
@@ -742,7 +873,7 @@
     <div class="drawer-head">
       <div>
         <div class="drawer-head-title">صلّوا كما رأيتموني أُصلّي</div>
-        <div class="drawer-head-sub">الإصدار 1.0.0 • يعمل دون إنترنت</div>
+        <div class="drawer-head-sub">الإصدار 1.3.0 • يعمل دون إنترنت</div>
       </div>
       <button class="drawer-close" id="btnCloseDrawer" aria-label="إغلاق القائمة">×</button>
     </div>
@@ -750,6 +881,7 @@
       <div class="drawer-group-label">الأقسام التعليمية</div>
       <button class="drawer-item active" data-dnav="viewHome"><span class="drawer-ico">◈</span><span>الرئيسية</span></button>
       <button class="drawer-item" data-dnav="viewSteps"><span class="drawer-ico">▤</span><span>تعلّم الصلاة خطوة خطوة</span><span class="drawer-badge">22</span></button>
+      <button class="drawer-item" data-dnav="viewSim"><span class="drawer-ico">▶</span><span>محاكاة ركعتين بالصوت والحركة</span><span class="drawer-badge">جديد</span></button>
       <button class="drawer-item" data-dnav="viewTypes"><span class="drawer-ico">✦</span><span>أنواع الصلوات والسنن</span><span class="drawer-badge">10</span></button>
       <button class="drawer-item" data-dnav="viewAdhkar"><span class="drawer-ico">◉</span><span>موسوعة أذكار الصلاة</span><span class="drawer-badge">60</span></button>
       <button class="drawer-item" data-dnav="viewChair"><span class="drawer-ico">◫</span><span>الصلاة على الكرسي وموضعه</span><span class="drawer-badge">صور</span></button>
@@ -845,7 +977,7 @@
       </div>
       <div style="width:58px; height:58px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#0f4c3a,#176b52); color:#f2d179; display:grid; place-items:center; font-size:26px; font-weight:800;">۞</div>
       <h3 style="font-size:1.22rem; margin:0 0 4px; color:var(--primary);">صلّوا كما رأيتموني أُصلّي</h3>
-      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.0.0 • يعمل دون إنترنت</div>
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.3.0 • يعمل دون إنترنت</div>
       <p style="font-size:0.9rem; color:var(--text); margin:0 0 14px; line-height:1.8;">
         موسوعة علمية وعملية شاملة لصفة صلاة النبي محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.
       </p>
@@ -892,7 +1024,7 @@
 
 <script>
 /* ================= CONFIG & STATE ================= */
-const APP_VERSION = "1.2.0";
+const APP_VERSION = "1.3.0";
 const STATE_KEY = "sallu_kama_state_v1";
 const SEEN_VER_KEY = "sallu_kama_seen_ver";
 
@@ -1377,6 +1509,7 @@ function navTo(viewId) {
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (viewId === "viewHome") renderHome();
   if (viewId === "viewSteps") renderStepsList();
+  if (viewId === "viewSim" && typeof renderSimView === "function") renderSimView();
   if (viewId === "viewTypes") renderTypesList();
   if (viewId === "viewAdhkar") renderAdhkarView();
   if (viewId === "viewCompare") renderCompareView();
@@ -2533,7 +2666,7 @@ const I18N_UI = {
     brand: "صلّوا كما رأيتموني أُصلّي",
     langBtn: "EN",
     drawerLang: "Language: English",
-    drawerSub: "الإصدار 1.0.0 • يعمل دون إنترنت",
+    drawerSub: "الإصدار 1.3.0 • يعمل دون إنترنت",
     drawerFoot: "إعداد وتنسيق: أبو مالك هاشم بلقصير الحضرمي",
     nav: { viewHome: "الرئيسية", viewSteps: "المراحل", viewTypes: "الصلوات", viewAdhkar: "الأذكار", viewSearch: "البحث" },
     drawerGroups: ["الأقسام التعليمية", "أدوات ومزايا", "التحديثات والتعريف"],
@@ -2557,7 +2690,7 @@ const I18N_UI = {
     modeBeg: "◈ الوضع المبسّط للمبتدئين",
     modeSch: "✦ الوضع العلمي المفصّل",
     aboutTitle: "◈ حول البرنامج",
-    aboutVer: "الإصدار 1.0.0 • يعمل دون إنترنت",
+    aboutVer: "الإصدار 1.3.0 • يعمل دون إنترنت",
     aboutDesc: "موسوعة علمية وعملية شاملة لصفة صلاة النبي محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.",
     aboutRole: "المنسّق وصاحب الفكرة",
     aboutName: "أبو مالك هاشم بلقصير الحضرمي",
@@ -3076,6 +3209,7 @@ function rerenderActiveView() {
   else if (v === "viewSteps") renderStepsList();
   else if (v === "viewTypes") renderTypesList();
   else if (v === "viewAdhkar") renderAdhkarView();
+  else if (v === "viewSim" && typeof renderSimView === "function") renderSimView();
   else if (v === "viewCompare") renderCompareView();
   else if (v === "viewFavorites") renderFavoritesView();
   else if (v === "viewChair") renderChairView();
@@ -3101,6 +3235,220 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
+
+
+/* ================= 2-RAKAH GUIDED PRAYER SIMULATOR ================= */
+const SIM_STEPS = [
+  { rakah: 1, pose: "takbir", audio: "sim_takbir",
+    titleAr: "تكبيرة الإحرام", titleEn: "Opening Takbir (Takbirat al-Ihram)",
+    ar: "«اللَّهُ أَكْبَرُ»", en: "Allah is the Greatest.",
+    hintAr: "ارفع يديك حذو منكبيك أو شحمتي أذنيك واستقبل القبلة.", hintEn: "Face the Qiblah and raise both hands to shoulder or earlobe level." },
+  { rakah: 1, pose: "hands_chest", audio: "sc_istiftah_2",
+    titleAr: "دعاء الاستفتاح", titleEn: "Opening Supplication (Istiftah)",
+    ar: "«سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَهَ غَيْرُكَ»",
+    en: "Glory be to You, O Allah, and all praise is Yours. Blessed is Your Name, and exalted is Your Majesty. There is no deity worthy of worship besides You.",
+    hintAr: "ضع اليمنى على اليسرى على صدرك واجعل بصرك موضع سجودك.", hintEn: "Place your right hand over your left on your chest and look toward the place of sujud." },
+  { rakah: 1, pose: "hands_chest", audio: "sim_fatihah",
+    titleAr: "قراءة سورة الفاتحة", titleEn: "Reciting Surah al-Fatihah",
+    ar: "﴿بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ﴾ آمِينَ",
+    en: "In the name of Allah, the Most Gracious, the Most Merciful. All praise is due to Allah, Lord of the worlds... Guide us to the straight path. Ameen.",
+    hintAr: "قراءة الفاتحة ركن في كل ركعة.", hintEn: "Reciting al-Fatihah is a pillar of every rak'ah." },
+  { rakah: 1, pose: "hands_chest", audio: "sim_ikhlas",
+    titleAr: "سورة الإخلاص (بعد الفاتحة)", titleEn: "Surah al-Ikhlas (after al-Fatihah)",
+    ar: "﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ﴾",
+    en: "Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+    hintAr: "تُقرأ سورة قصيرة أو آيات بعد الفاتحة في الركعتين الأوليين.", hintEn: "Recite a short surah or verses after al-Fatihah in the first two rak'ahs." },
+  { rakah: 1, pose: "ruku", audio: "sc_ruku_1",
+    titleAr: "الركوع", titleEn: "Ruku' (Bowing)",
+    ar: "«سُبْحَانَ رَبِّيَ الْعَظِيمِ» (ثلاث مرات)", en: "Glory be to my Lord, the Supreme. (Recited 3 times)",
+    hintAr: "كبّر للركوع واركع مستوي الظهر واضعًا كفيك على ركبتيك واطمئن.", hintEn: "Say Allahu Akbar, bow with a level back, hands on knees, and stay calm." },
+  { rakah: 1, pose: "qiyam", audio: "sc_itidal_1",
+    titleAr: "الرفع من الركوع (التسميع)", titleEn: "Rising from Ruku'",
+    ar: "«سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ»", en: "Allah hears the one who praises Him.",
+    hintAr: "ارفع رأسك حتى تعتدل قائمًا وتطمئن.", hintEn: "Rise upright until fully straight and calm." },
+  { rakah: 1, pose: "qiyam", audio: "sc_itidal_3",
+    titleAr: "الاعتدال (التحميد)", titleEn: "Standing Upright (Praise)",
+    ar: "«رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ»", en: "Our Lord, and to You belongs all praise—abundant, pure, and blessed praise.",
+    hintAr: "اطمئن في قيامك بعد الركوع قبل الهوي للسجود.", hintEn: "Remain calmly standing before descending into prostration." },
+  { rakah: 1, pose: "sujud", audio: "sc_sujud_1",
+    titleAr: "السجدة الأولى", titleEn: "First Sujud (Prostration)",
+    ar: "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاث مرات)", en: "Glory be to my Lord, the Most High. (Recited 3 times)",
+    hintAr: "اسجد على الأعضاء السبعة (الجبهة مع الأنف، الكفين، الركبتين، أطراف القدمين).", hintEn: "Prostrate on the seven bones: forehead & nose, both palms, both knees, and toes." },
+  { rakah: 1, pose: "iftirash", audio: "sc_baina_sajdatain_1",
+    titleAr: "الجلوس بين السجدتين (افتراش)", titleEn: "Sitting Between Sujuds (Iftirash)",
+    ar: "«رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي»", en: "My Lord, forgive me. My Lord, forgive me.",
+    hintAr: "افترش قدمك اليسرى واجلس عليها وانصب اليمنى وأصابعها نحو القبلة.", hintEn: "Sit on your flat left foot with the right foot propped upright, toes facing the Qiblah." },
+  { rakah: 1, pose: "sujud", audio: "sc_sujud_1",
+    titleAr: "السجدة الثانية", titleEn: "Second Sujud (Prostration)",
+    ar: "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاث مرات)", en: "Glory be to my Lord, the Most High. (Recited 3 times)",
+    hintAr: "اسجد مطمئنًا ثم كبّر وانهض للركعة الثانية.", hintEn: "Prostrate calmly, then say Allahu Akbar and stand for the second rak'ah." },
+  { rakah: 2, pose: "hands_chest", audio: "sim_takbir",
+    titleAr: "القيام للركعة الثانية", titleEn: "Rising to Rak'ah 2",
+    ar: "«اللَّهُ أَكْبَرُ»", en: "Allah is the Greatest.",
+    hintAr: "انهض قائمًا وضع اليمنى على اليسرى على صدرك للركعة الثانية.", hintEn: "Stand up and place your right hand over your left on your chest." },
+  { rakah: 2, pose: "hands_chest", audio: "sim_fatihah",
+    titleAr: "قراءة الفاتحة (الركعة الثانية)", titleEn: "Surah al-Fatihah (Rak'ah 2)",
+    ar: "﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ... وَلَا الضَّالِّينَ﴾ آمِينَ", en: "All praise is due to Allah, Lord of the worlds... nor of those who go astray. Ameen.",
+    hintAr: "اقرأ الفاتحة كاملة بهدوء وتدبّر.", hintEn: "Recite al-Fatihah calmly and mindfully." },
+  { rakah: 2, pose: "hands_chest", audio: "sim_kawthar",
+    titleAr: "سورة الكوثر (بعد الفاتحة)", titleEn: "Surah al-Kawthar (after al-Fatihah)",
+    ar: "﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ﴾",
+    en: "Indeed, We have granted you al-Kawthar. So pray to your Lord and sacrifice. Indeed, your enemy is the one cut off.",
+    hintAr: "السنة قراءة سورة أخرى بعد الفاتحة.", hintEn: "It is Sunnah to recite another short surah after al-Fatihah." },
+  { rakah: 2, pose: "ruku", audio: "sc_ruku_1",
+    titleAr: "الركوع (الركعة الثانية)", titleEn: "Ruku' (Rak'ah 2)",
+    ar: "«سُبْحَانَ رَبِّيَ الْعَظِيمِ» (ثلاث مرات)", en: "Glory be to my Lord, the Supreme. (Recited 3 times)",
+    hintAr: "اركع مستوي الظهر مع الطمأنينة.", hintEn: "Bow with a straight level back and stay calm." },
+  { rakah: 2, pose: "qiyam", audio: "sc_itidal_1",
+    titleAr: "الرفع من الركوع", titleEn: "Rising from Ruku' (Rak'ah 2)",
+    ar: "«سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ»", en: "Allah hears the one who praises Him.",
+    hintAr: "اعتدل قائمًا تمامًا.", hintEn: "Rise until completely upright." },
+  { rakah: 2, pose: "qiyam", audio: "sc_itidal_3",
+    titleAr: "الاعتدال (التحميد)", titleEn: "Standing Upright (Praise)",
+    ar: "«رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ»", en: "Our Lord, and to You belongs all praise—abundant, pure, and blessed praise.",
+    hintAr: "اطمئن قبل النزول للسجود.", hintEn: "Remain calm before going into sujud." },
+  { rakah: 2, pose: "sujud", audio: "sc_sujud_1",
+    titleAr: "السجدة الأولى (الركعة الثانية)", titleEn: "First Sujud (Rak'ah 2)",
+    ar: "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاث مرات)", en: "Glory be to my Lord, the Most High. (Recited 3 times)",
+    hintAr: "اسجد على الأعضاء السبعة باطمئنان.", hintEn: "Prostrate calmly on all seven bones." },
+  { rakah: 2, pose: "iftirash", audio: "sc_baina_sajdatain_1",
+    titleAr: "الجلوس بين السجدتين", titleEn: "Sitting Between Sujuds (Rak'ah 2)",
+    ar: "«رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي»", en: "My Lord, forgive me. My Lord, forgive me.",
+    hintAr: "جلسة الافتراش مع نصب القدم اليمنى نحو القبلة.", hintEn: "Sit in Iftirash with right toes pointing toward the Qiblah." },
+  { rakah: 2, pose: "sujud", audio: "sc_sujud_1",
+    titleAr: "السجدة الثانية (الركعة الثانية)", titleEn: "Second Sujud (Rak'ah 2)",
+    ar: "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاث مرات)", en: "Glory be to my Lord, the Most High. (Recited 3 times)",
+    hintAr: "بعدها اجلس للتشهد الأخير.", hintEn: "After this, sit for the final Tashahhud." },
+  { rakah: 2, pose: "iftirash", audio: "sc_tashahhud_first_1",
+    titleAr: "التشهد (الصلاة الثنائية)", titleEn: "Final Tashahhud (2-Rak'ah Prayer)",
+    ar: "«التَّحِيَّاتُ لِلَّهِ، وَالصَّلَوَاتُ، وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ»",
+    en: "All greetings, prayers, and pure good words belong to Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings... I bear witness that there is no deity worthy of worship except Allah, and I bear witness that Muhammad is His servant and Messenger.",
+    hintAr: "في الصلاة الثنائية يُسن الافتراش مع الإشارة بالسبابة اليمنى.", hintEn: "In a two-rak'ah prayer, sit in Iftirash and point with the right index finger." },
+  { rakah: 2, pose: "iftirash", audio: "sc_tashahhud_last_1",
+    titleAr: "الصلاة الإبراهيمية", titleEn: "Salat Ibrahimiyyah",
+    ar: "«اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ»",
+    en: "O Allah, send prayers upon Muhammad and upon the family of Muhammad, as You sent prayers upon Ibrahim... O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim...",
+    hintAr: "ثم تستعيذ بالله من الأربع وتدعو بما شئت قبل التسليم.", hintEn: "Then seek refuge from the four trials and make du'a before Taslim." },
+  { rakah: 2, pose: "taslim", audio: "sc_taslim_1",
+    titleAr: "التسليم يمينًا ويسارًا", titleEn: "Taslim (Right & Left)",
+    ar: "«السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ» (عن اليمين ثم عن اليسار)",
+    en: "Peace be upon you and the mercy of Allah. (Turn right, then left)",
+    hintAr: "تقبّل الله طاعتكم! انتهت الركعتان.", hintEn: "May Allah accept your prayer! The two rak'ahs are complete." }
+];
+
+let simIdx = 0;
+let simPlayingAll = false;
+let simAudio = null;
+let simTimer = null;
+
+function stopSimAudio() {
+  simPlayingAll = false;
+  if (simTimer) { clearTimeout(simTimer); simTimer = null; }
+  if (simAudio) { try { simAudio.pause(); simAudio.currentTime = 0; } catch(e){} simAudio = null; }
+  const stg = document.getElementById("simStageBox");
+  if (stg) stg.classList.remove("playing");
+  const pb = document.getElementById("simPlayBtn");
+  if (pb) pb.textContent = state.lang === "en" ? "▶ Play All" : "▶ تشغيل الكل";
+}
+
+function renderSimView() {
+  const isEn = state.lang === "en";
+  const step = SIM_STEPS[simIdx] || SIM_STEPS[0];
+  document.getElementById("simBackBtn").textContent = isEn ? "← Home" : "→ الرئيسية";
+  document.getElementById("simPageTitle").textContent = isEn ? "2-Rak'ah Guided Prayer" : "محاكاة ركعتين بالصوت والحركة";
+  document.getElementById("simRakahBadge").textContent = isEn ? `Rak'ah ${step.rakah}` : (step.rakah === 1 ? "الركعة الأولى" : "الركعة الثانية");
+  document.getElementById("simStepCountBadge").textContent = `${simIdx + 1} / ${SIM_STEPS.length}`;
+  document.getElementById("simProgressFill").style.width = `${Math.round(((simIdx + 1) / SIM_STEPS.length) * 100)}%`;
+  document.getElementById("simPoseWrap").innerHTML = getPoseIllustration(step.pose, isEn ? step.titleEn : step.titleAr);
+  document.getElementById("simCaption").textContent = isEn
+    ? "Full-head-obscured illustration — transitions automatically with audio"
+    : "رسم تعليمي مطموس الرأس بالكامل — يتحرك تلقائيًا مع الصوت";
+  document.getElementById("simStepTitle").textContent = isEn ? step.titleEn : step.titleAr;
+  document.getElementById("simArText").textContent = step.ar;
+  const enBox = document.getElementById("simEnText");
+  enBox.style.display = isEn ? "block" : "none";
+  enBox.textContent = step.en;
+  document.getElementById("simHint").textContent = isEn ? step.hintEn : step.hintAr;
+  document.getElementById("simPrevBtn").textContent = isEn ? "⏮ Prev" : "⏮ السابق";
+  document.getElementById("simNextBtn").textContent = isEn ? "Next ⏭" : "التالي ⏭";
+  document.getElementById("simRestartBtn").textContent = isEn ? "↺ Restart" : "↺ إعادة";
+  document.getElementById("simPlayBtn").textContent = simPlayingAll
+    ? (isEn ? "⏸ Pause" : "⏸ إيقاف مؤقت")
+    : (isEn ? "▶ Play All" : "▶ تشغيل الكل");
+  document.getElementById("simTimelineLabel").textContent = isEn ? "Jump to any step:" : "اختر أي مرحلة للانتقال إليها مباشرة:";
+  const tl = document.getElementById("simTimeline");
+  tl.innerHTML = SIM_STEPS.map((st, i) =>
+    `<button class="sim-step-chip ${i === simIdx ? "active" : (i < simIdx ? "done" : "")}" data-sim-jump="${i}">${i + 1}. ${isEn ? st.titleEn.split(" (")[0] : st.titleAr.split(" (")[0]}</button>`
+  ).join("");
+  tl.querySelectorAll("[data-sim-jump]").forEach(b => {
+    b.addEventListener("click", () => {
+      const target = Number(b.dataset.simJump);
+      simIdx = target;
+      const wasPlaying = simPlayingAll;
+      renderSimView();
+      if (wasPlaying) playCurrentSimStep();
+    });
+  });
+}
+
+function playCurrentSimStep() {
+  stopDhikrAudio();
+  if (simAudio) { try { simAudio.pause(); simAudio.currentTime = 0; } catch(e){} simAudio = null; }
+  const isEn = state.lang === "en";
+  const step = SIM_STEPS[simIdx];
+  if (!step) { stopSimAudio(); return; }
+  const src = `./audio/${step.audio}_${isEn ? "en" : "ar"}.mp3`;
+  const stg = document.getElementById("simStageBox");
+  if (stg) stg.classList.add("playing");
+  try {
+    const a = new Audio(src);
+    simAudio = a;
+    a.onended = () => {
+      if (!simPlayingAll) { if (stg) stg.classList.remove("playing"); return; }
+      if (simIdx < SIM_STEPS.length - 1) {
+        simTimer = setTimeout(() => {
+          if (!simPlayingAll) return;
+          simIdx++;
+          renderSimView();
+          playCurrentSimStep();
+        }, 700);
+      } else {
+        stopSimAudio();
+        showToast(isEn ? "Two rak'ahs completed!" : "اكتملت الركعتان — تقبّل الله طاعتكم ✓");
+      }
+    };
+    a.onerror = () => { stopSimAudio(); showToast(isEn ? "Audio file unavailable" : "تعذّر تشغيل المقطع الصوتي"); };
+    const p = a.play();
+    if (p && typeof p.catch === "function") p.catch(() => { stopSimAudio(); });
+  } catch (e) { stopSimAudio(); }
+}
+
+const _btnHomeSim = document.getElementById("btnHomeSim");
+if (_btnHomeSim) _btnHomeSim.addEventListener("click", () => { renderSimView(); navTo("viewSim"); });
+const _simPlayBtn = document.getElementById("simPlayBtn");
+if (_simPlayBtn) _simPlayBtn.addEventListener("click", () => {
+  if (simPlayingAll) { stopSimAudio(); renderSimView(); }
+  else { simPlayingAll = true; renderSimView(); playCurrentSimStep(); }
+});
+const _simPrevBtn = document.getElementById("simPrevBtn");
+if (_simPrevBtn) _simPrevBtn.addEventListener("click", () => {
+  if (simIdx > 0) simIdx--;
+  const wp = simPlayingAll;
+  renderSimView();
+  if (wp) playCurrentSimStep();
+});
+const _simNextBtn = document.getElementById("simNextBtn");
+if (_simNextBtn) _simNextBtn.addEventListener("click", () => {
+  if (simIdx < SIM_STEPS.length - 1) simIdx++;
+  const wp = simPlayingAll;
+  renderSimView();
+  if (wp) playCurrentSimStep();
+});
+const _simRestartBtn = document.getElementById("simRestartBtn");
+if (_simRestartBtn) _simRestartBtn.addEventListener("click", () => {
+  simIdx = 0; simPlayingAll = true; renderSimView(); playCurrentSimStep();
+});
+
 </script>
 </body>
 </html>
