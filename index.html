@@ -892,7 +892,7 @@
 
 <script>
 /* ================= CONFIG & STATE ================= */
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.1.0";
 const STATE_KEY = "sallu_kama_state_v1";
 const SEEN_VER_KEY = "sallu_kama_seen_ver";
 
@@ -1988,8 +1988,20 @@ const ADHKAR_EN = {
   }
 };
 
+const STUDIO_AUDIO_IDS = new Set([
+  "sc_istiftah_1", "sc_istiftah_2", "sc_qiraah_1", "sc_qiraah_2",
+  "sc_ruku_1", "sc_ruku_2", "sc_itidal_1", "sc_itidal_2",
+  "sc_sujud_1", "sc_sujud_2", "sc_baina_sajdatain_1", "sc_baina_sajdatain_2",
+  "sc_tashahhud_first_1", "sc_tashahhud_first_2", "sc_tashahhud_last_1", "sc_tashahhud_last_2",
+  "sc_taslim_1", "sc_taslim_2", "sc_after_salam_1", "sc_after_salam_2",
+  "sp_qun1", "sp_isk1", "sp_jan1"
+]);
 let _activeAudioBtn = null;
+let _activeHtmlAudio = null;
 function stopDhikrAudio() {
+  try {
+    if (_activeHtmlAudio) { _activeHtmlAudio.pause(); _activeHtmlAudio.currentTime = 0; _activeHtmlAudio = null; }
+  } catch (e) {}
   try {
     if (window.speechSynthesis) window.speechSynthesis.cancel();
   } catch (e) {}
@@ -2017,13 +2029,8 @@ function pickSpeechVoice(langPrefix) {
       || null;
   } catch (e) { return null; }
 }
-function playDhikrAudio(btn, text, langCode) {
+function playDhikrTTS(btn, text, langCode) {
   const isEnUI = state.lang === "en";
-  if (_activeAudioBtn === btn) {
-    stopDhikrAudio();
-    return;
-  }
-  stopDhikrAudio();
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
     showToast(isEnUI ? "Audio playback is not supported on this device" : "ميزة الاستماع غير مدعومة في هذا المتصفح");
     return;
@@ -2042,14 +2049,52 @@ function playDhikrAudio(btn, text, langCode) {
     btn.textContent = isEnUI ? "⏹ Stop" : "⏹ إيقاف";
     _activeAudioBtn = btn;
     u.onend = () => { if (_activeAudioBtn === btn) stopDhikrAudio(); };
-    u.onerror = () => {
-      if (_activeAudioBtn === btn) stopDhikrAudio();
-    };
+    u.onerror = () => { if (_activeAudioBtn === btn) stopDhikrAudio(); };
     window.speechSynthesis.speak(u);
   } catch (e) {
     stopDhikrAudio();
     showToast(isEnUI ? "Could not start audio" : "تعذّر تشغيل الصوت");
   }
+}
+function playDhikrAudio(btn, text, langCode, dhikrId) {
+  const isEnUI = state.lang === "en";
+  if (_activeAudioBtn === btn) {
+    stopDhikrAudio();
+    return;
+  }
+  stopDhikrAudio();
+  const isArAudio = langCode.startsWith("ar");
+  if (dhikrId && STUDIO_AUDIO_IDS.has(dhikrId)) {
+    const src = `./audio/${dhikrId}_${isArAudio ? "ar" : "en"}.mp3`;
+    try {
+      const audio = new Audio(src);
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+      btn.classList.add("active");
+      btn.textContent = isEnUI ? "⏹ Stop" : "⏹ إيقاف";
+      _activeAudioBtn = btn;
+      _activeHtmlAudio = audio;
+      audio.onended = () => { if (_activeAudioBtn === btn) stopDhikrAudio(); };
+      audio.onerror = () => {
+        if (_activeAudioBtn === btn) {
+          _activeHtmlAudio = null;
+          playDhikrTTS(btn, text, langCode);
+        }
+      };
+      const p = audio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          if (_activeAudioBtn === btn) {
+            _activeHtmlAudio = null;
+            playDhikrTTS(btn, text, langCode);
+          }
+        });
+      }
+      return;
+    } catch (e) {
+      // Fallback to TTS below
+    }
+  }
+  playDhikrTTS(btn, text, langCode);
 }
 
 function renderDhikrCardHTML(a) {
@@ -2091,7 +2136,7 @@ function bindDhikrButtons(root) {
       if (!a) return;
       const langCode = btn.dataset.playLang || "ar-SA";
       const textToRead = (langCode.startsWith("en") && ADHKAR_EN[a.id]) ? ADHKAR_EN[a.id].tr : a.text;
-      playDhikrAudio(btn, textToRead, langCode);
+      playDhikrAudio(btn, textToRead, langCode, a.id);
     });
   });
   root.querySelectorAll("[data-copy-dhikr]").forEach(btn => {
