@@ -892,7 +892,7 @@
 
 <script>
 /* ================= CONFIG & STATE ================= */
-const APP_VERSION = "1.1.0";
+const APP_VERSION = "1.2.0";
 const STATE_KEY = "sallu_kama_state_v1";
 const SEEN_VER_KEY = "sallu_kama_seen_ver";
 
@@ -1988,14 +1988,7 @@ const ADHKAR_EN = {
   }
 };
 
-const STUDIO_AUDIO_IDS = new Set([
-  "sc_istiftah_1", "sc_istiftah_2", "sc_qiraah_1", "sc_qiraah_2",
-  "sc_ruku_1", "sc_ruku_2", "sc_itidal_1", "sc_itidal_2",
-  "sc_sujud_1", "sc_sujud_2", "sc_baina_sajdatain_1", "sc_baina_sajdatain_2",
-  "sc_tashahhud_first_1", "sc_tashahhud_first_2", "sc_tashahhud_last_1", "sc_tashahhud_last_2",
-  "sc_taslim_1", "sc_taslim_2", "sc_after_salam_1", "sc_after_salam_2",
-  "sp_qun1", "sp_isk1", "sp_jan1"
-]);
+const STUDIO_AUDIO_IDS = new Set(["sc_istiftah_1", "sc_istiftah_2", "sc_istiftah_3", "sc_istiftah_4", "sc_istiftah_5", "sc_istiftah_6", "sc_istiftah_7", "sc_qiraah_1", "sc_qiraah_2", "sc_qiraah_3", "sc_qiraah_4", "sc_qiraah_5", "sc_ruku_1", "sc_ruku_2", "sc_ruku_3", "sc_ruku_4", "sc_ruku_5", "sc_ruku_6", "sc_itidal_1", "sc_itidal_2", "sc_itidal_3", "sc_itidal_4", "sc_itidal_5", "sc_sujud_1", "sc_sujud_2", "sc_sujud_3", "sc_sujud_4", "sc_sujud_5", "sc_sujud_6", "sc_sujud_7", "sc_sujud_8", "sc_baina_sajdatain_1", "sc_baina_sajdatain_2", "sc_tashahhud_first_1", "sc_tashahhud_first_2", "sc_tashahhud_first_3", "sc_tashahhud_last_1", "sc_tashahhud_last_2", "sc_tashahhud_last_3", "sc_tashahhud_last_4", "sc_tashahhud_last_5", "sc_tashahhud_last_6", "sc_tashahhud_last_7", "sc_tashahhud_last_8", "sc_taslim_1", "sc_taslim_2", "sc_after_salam_1", "sc_after_salam_2", "sc_after_salam_3", "sc_after_salam_4", "sc_after_salam_5", "sc_after_salam_6", "sc_after_salam_7", "sc_after_salam_8", "sp_qun1", "sp_qun2", "sp_isk1", "sp_jan1", "sp_jan2", "sp_jan3"]);
 let _activeAudioBtn = null;
 let _activeHtmlAudio = null;
 function stopDhikrAudio() {
