@@ -881,6 +881,7 @@
       <div class="mode-switch" style="margin-bottom:10px;" id="simModeSwitch">
         <button type="button" class="mode-btn active" id="simTabRakah">◈ ركعتان كاملتان</button>
         <button type="button" class="mode-btn" id="simTabJanazah">✦ صلاة الجنازة</button>
+        <button type="button" class="mode-btn" id="simTabKusuf">◉ صلاة الكسوف</button>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
         <span class="pill primary" id="simRakahBadge">الركعة الأولى</span>
@@ -914,7 +915,7 @@
     <div class="drawer-head">
       <div>
         <div class="drawer-head-title">صلّوا كما رأيتموني أُصلّي</div>
-        <div class="drawer-head-sub">الإصدار 1.4.7 • يعمل دون إنترنت</div>
+        <div class="drawer-head-sub">الإصدار 1.4.8 • يعمل دون إنترنت</div>
       </div>
       <button class="drawer-close" id="btnCloseDrawer" aria-label="إغلاق القائمة">×</button>
     </div>
@@ -1019,7 +1020,7 @@
       </div>
       <div style="width:58px; height:58px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#0f4c3a,#176b52); color:#f2d179; display:grid; place-items:center; font-size:26px; font-weight:800;">۞</div>
       <h3 style="font-size:1.22rem; margin:0 0 4px; color:var(--primary);">صلّوا كما رأيتموني أُصلّي</h3>
-      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.4.7 • يعمل دون إنترنت</div>
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.4.8 • يعمل دون إنترنت</div>
       <p style="font-size:0.9rem; color:var(--text); margin:0 0 14px; line-height:1.8;">
         موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.
       </p>
@@ -1078,11 +1079,21 @@
 
 <script>
 /* ================= CONFIG & STATE ================= */
-const APP_VERSION = "1.4.7";
+const APP_VERSION = "1.4.8";
 const STATE_KEY = "sallu_kama_state_v1";
 const SEEN_VER_KEY = "sallu_kama_seen_ver";
 
 const CHANGELOG = [
+  {
+    version: "1.4.8",
+    label: "شرح ومحاكاة صلاة الكسوف المفصّلة",
+    date: "ديسمبر 2026",
+    items: [
+      "تطوير شرح صلاة الكسوف والخسوف في قسمي المبتدئين والعلمي بصياغة منسّقة مفصّلة (صفة ابن قدامة وحديث عائشة رضي الله عنها في الصحيحين).",
+      "إضافة محاكاة كاملة متحركة لصلاة الكسوف (44 مرحلة بصوت واضح وسور قصيرة لتوضيح خصوصية القيامين والركوعين في كل ركعة).",
+      "إضافة زر تبويب ثالث «◉ الكسوف» داخل شاشة المحاكاة، وزر تشغيل مباشر داخل صفحة صلاة الكسوف."
+    ]
+  },
   {
     version: "1.4.7",
     label: "تصحيح صوت التسليمة الثانية بالجنازة",
@@ -1519,7 +1530,7 @@ const STAGE_ADHKAR_CATS = {
   19: "ibrahimiyyah", 20: "ibrahimiyyah", 21: "ibrahimiyyah",
   22: "taslim"
 };
-const SCHOLARLY_TYPES = {"fard": "تُفرض الصلوات الخمس ليلة الإسراء والمعراج على كل مسلم بالغ عاقل؛ ويُشترط لصحتها الطهارة والوقت وستر العورة واستقبال القبلة والنية. ومن أخطر المسائل: نقر الصلاة دون طمأنينة، والاختلاف بين المذاهب في قراءة المأموم للفاتحة في الجهرية وفي القنوت الراتب في الفجر (فالشافعية يرونه سنة مؤكدة، والجمهور يرون الاقتصار عليه في النوازل).", "jumuah": "واجبة على كل ذكر بالغ عاقل حر مقيم صحيح؛ واختلف العلماء في أقل عدد تنعقد به (فقال الحنفية 3 غير الإمام، والمالكية 12، والشافعية والحنابلة 40، ورجّح ابن تيمية وابن عثيمين أنها تنعقد بثلاثة فأكثر لعدم ثبوت نص في تحديد الأربعين). والسنة فيها الإنصات التام أثناء الخطبتين؛ لقوله ﷺ: «إذا قلت لصاحبك يوم الجمعة أنصت والإمام يخطب فقد لغوت» [البخاري 934].", "nawafil": "أعظمها السنن الرواتب الاثنتا عشرة [مسلم 728] وأوكدها وأعظمها أجرًا ركعتا سنة الفجر. وصلاة الضحى أقلها ركعتان وأكثرها ثمانٍ (أو بلا حد على الراجح). وقيام الليل مثنى مثنى [البخاري 990] والأفضل إطالة القيام مع قلة الركعات أو أخذ الأرفق بالقلب.", "witr": "اختلف العلماء في حكم الوتر: ذهب أبو حنيفة إلى الوجوب، والجمهور (المالكية والشافعية والحنابلة) إلى أنه سنة مؤكدة جدًا — وهو الراجح لقوله ﷺ للأعرابي «خمس صلوات» [البخاري 46]. ووقته ما بين صلاة العشاء وطلوع الفجر. والقنوت في الوتر مشروع بعد الركوع (أو قبله أحيانًا)، والأفضل تركه أحيانًا لئلا يُظنّ وجوبه.", "janazah": "فرض كفاية؛ والأصل فيها أربع تكبيرات [البخاري 1335]، وثبت التكبير خمسًا أحيانًا [مسلم 957]. والراجح أن قراءة الفاتحة بعد الأولى واجبة أو سنة مؤكدة لحديث ابن عباس [البخاري 1335]، وخلاف العلماء في التسليمة الواحدة أو الثنتين سائغ. ويُوقف عند رأس الرجل ووسط المرأة [أبو داود 3194].", "istisqa": "سنة مؤكدة عند القحط والجدب؛ وفي وقت الخطبة وجهان صحيحان: قبل الصلاة [البخاري 1024] وبعدها [البخاري 1011]؛ ويُقلب الرداء تفاؤلًا بتحوّل الحال. ويلتزم الناس بالتواضع والخشوع والتوبة والإكثار من الاستغفار.", "eid": "اختلف العلماء في حكمها بين فرض الكفاية (الحنابلة)، والسنة المؤكدة (المالكية والشافعية)، والوجوب العيني (الحنفية واختيار ابن تيمية وابن عثيمين). ولا أذان لها ولا إقامة. والتكبيرات الزوائد سبع في الأولى وخمس في الثانية عند الجمهور، وتقديم الصلاة على الخطبة سنة ثابتة بإجماع الصحابة.", "kusuf": "سنة مؤكدة عند كسوف الشمس وخسوف القمر؛ والصحيح الثابت في الصحيحين أنها ركعتان في كل ركعة قيامان وركوعان وسجدتان، مع الجهر بالقراءة (عند الجمهور لحديث عائشة في البخاري 1065). وما ورد من زيادة الركوع إلى ثلاثة أو أربعة فقد أعلّه كثير من المحققين كابن القيم والألباني.", "marid": "يُقدّر العجز بقدرة كل مصلٍّ ولا يجوز التساهل بإسقاط القيام لغير مشقة معتبرة؛ وتُؤدّى جالسًا متربعًا (هو الأفضل عند الجمهور لحديث عائشة [النسائي 1661]) ثم مفترشًا، ثم على الجنب الأيمن. ولا تسقط الصلاة ما دام العقل حاضرًا.", "musafir": "مسافة القصر مختلف فيها (الجمهور ~80 كم، وشيخ الإسلام ابن تيمية وابن القيم ما يُسمّى عرفًا سفرًا). والقصر سنة مؤكدة للمسافر في الرباعية؛ وأما الجمع فرخصة عند الحاجة لا سنة راتبة في السفر (بخلاف نزول عرفة ومزدلفة فالسنة فيهما الجمع)."};
+const SCHOLARLY_TYPES = {"fard": "تُفرض الصلوات الخمس ليلة الإسراء والمعراج على كل مسلم بالغ عاقل؛ ويُشترط لصحتها الطهارة والوقت وستر العورة واستقبال القبلة والنية. ومن أخطر المسائل: نقر الصلاة دون طمأنينة، والاختلاف بين المذاهب في قراءة المأموم للفاتحة في الجهرية وفي القنوت الراتب في الفجر (فالشافعية يرونه سنة مؤكدة، والجمهور يرون الاقتصار عليه في النوازل).", "jumuah": "واجبة على كل ذكر بالغ عاقل حر مقيم صحيح؛ واختلف العلماء في أقل عدد تنعقد به (فقال الحنفية 3 غير الإمام، والمالكية 12، والشافعية والحنابلة 40، ورجّح ابن تيمية وابن عثيمين أنها تنعقد بثلاثة فأكثر لعدم ثبوت نص في تحديد الأربعين). والسنة فيها الإنصات التام أثناء الخطبتين؛ لقوله ﷺ: «إذا قلت لصاحبك يوم الجمعة أنصت والإمام يخطب فقد لغوت» [البخاري 934].", "nawafil": "أعظمها السنن الرواتب الاثنتا عشرة [مسلم 728] وأوكدها وأعظمها أجرًا ركعتا سنة الفجر. وصلاة الضحى أقلها ركعتان وأكثرها ثمانٍ (أو بلا حد على الراجح). وقيام الليل مثنى مثنى [البخاري 990] والأفضل إطالة القيام مع قلة الركعات أو أخذ الأرفق بالقلب.", "witr": "اختلف العلماء في حكم الوتر: ذهب أبو حنيفة إلى الوجوب، والجمهور (المالكية والشافعية والحنابلة) إلى أنه سنة مؤكدة جدًا — وهو الراجح لقوله ﷺ للأعرابي «خمس صلوات» [البخاري 46]. ووقته ما بين صلاة العشاء وطلوع الفجر. والقنوت في الوتر مشروع بعد الركوع (أو قبله أحيانًا)، والأفضل تركه أحيانًا لئلا يُظنّ وجوبه.", "janazah": "فرض كفاية؛ والأصل فيها أربع تكبيرات [البخاري 1335]، وثبت التكبير خمسًا أحيانًا [مسلم 957]. والراجح أن قراءة الفاتحة بعد الأولى واجبة أو سنة مؤكدة لحديث ابن عباس [البخاري 1335]، وخلاف العلماء في التسليمة الواحدة أو الثنتين سائغ. ويُوقف عند رأس الرجل ووسط المرأة [أبو داود 3194].", "istisqa": "سنة مؤكدة عند القحط والجدب؛ وفي وقت الخطبة وجهان صحيحان: قبل الصلاة [البخاري 1024] وبعدها [البخاري 1011]؛ ويُقلب الرداء تفاؤلًا بتحوّل الحال. ويلتزم الناس بالتواضع والخشوع والتوبة والإكثار من الاستغفار.", "eid": "اختلف العلماء في حكمها بين فرض الكفاية (الحنابلة)، والسنة المؤكدة (المالكية والشافعية)، والوجوب العيني (الحنفية واختيار ابن تيمية وابن عثيمين). ولا أذان لها ولا إقامة. والتكبيرات الزوائد سبع في الأولى وخمس في الثانية عند الجمهور، وتقديم الصلاة على الخطبة سنة ثابتة بإجماع الصحابة.", "kusuf": "<strong>أولًا: صفة صلاة الكسوف المفصّلة (كما قرّرها ابن قدامة وغيره):</strong><br>الأصل أن يُصلّي الإمام ركعتين:<br>• <strong>الركعة الأولى:</strong> يُحرم ويستفتح ويستعيذ، ثم يقرأ الفاتحة وسورة البقرة أو قدرها في الطول، ثم يركع فيُسبّح قدر مائة تسبيحة، ثم يرفع فيقول: «سمع الله لمن حمده، ربنا ولك الحمد»، ثم يعود فيقرأ الفاتحة وآل عمران أو قدرها، ثم يركع بقدر ثلثي ركوعه الأول، ثم يرفع فيُسمّع ويُحمّد، ثم يسجد فيُطيل السجود في كلتا السجدتين.<br>• <strong>الركعة الثانية:</strong> يقوم فيقرأ الفاتحة وسورة النساء أو قدرها، ثم يركع فيُسبّح بقدر ثلثي تسبيحه في الركوع الثاني، ثم يرفع فيقرأ الفاتحة وسورة المائدة أو قدرها، ثم يركع مُطيلًا دون الذي سبقه، ثم يرفع فيُسمّع ويُحمّد، ثم يسجد فيُطيل السجدتين، ثم يتشهد ويُسلّم.<br>• <strong>المجموع:</strong> ركعتان في كل ركعة قيامان وقراءتان وركوعان وسجودان. وتُجهر القراءة فيها عند الجمهور لحديث عائشة [البخاري 1065].<br>• <strong>ما ورد من صفات أخرى:</strong> لو صلّاها ركعتين كصلاة التطوع صحّت، وقد ذُكر عن بعض أهل العلم صلاتها بست ركوعات (ثلاث في كل ركعة)، غير أن أصحّ ما ثبت في الصحيحين وأعلاه تحقيقًا صفة الركوعين في كل ركعة (وقد أعلّ كثير من المحققين كابن القيم والألباني زيادة الركوع إلى ثلاثة أو أربعة).<br><br><strong>ثانيًا: الدليل من الصحيحين (واللفظ لمسلم):</strong><br>عن عائشة رضي الله عنها قالت: «خسفت الشمس في عهد رسول الله ﷺ، فقام رسول الله ﷺ يصلي، فأطال القيام جدًّا، ثم ركع فأطال الركوع جدًّا، ثم رفع رأسه فأطال القيام جدًّا وهو دون القيام الأول، ثم ركع فأطال الركوع جدًّا وهو دون الركوع الأول، ثم سجد، ثم قام فأطال القيام وهو دون القيام الأول، ثم ركع فأطال الركوع وهو دون الركوع الأول، ثم رفع رأسه فقام فأطال القيام وهو دون القيام الأول، ثم ركع فأطال الركوع وهو دون الركوع الأول، ثم سجد، ثم انصرف رسول الله ﷺ وقد تجلّت الشمس، فخطب الناس، فحمد الله وأثنى عليه ثم قال: إن الشمس والقمر من آيات الله، وإنهما لا ينخسفان لموت أحد ولا لحياته، فإذا رأيتموهما فكبّروا وادعوا الله وصلّوا وتصدّقوا، يا أمة محمد! إن من أحد أغير من الله أن يزني عبده أو تزني أمته، يا أمة محمد! والله لو تعلمون ما أعلم لبكيتم كثيرًا ولضحكتم قليلًا، ألا هل بلّغت» [متفق عليه: البخاري ومسلم].", "marid": "يُقدّر العجز بقدرة كل مصلٍّ ولا يجوز التساهل بإسقاط القيام لغير مشقة معتبرة؛ وتُؤدّى جالسًا متربعًا (هو الأفضل عند الجمهور لحديث عائشة [النسائي 1661]) ثم مفترشًا، ثم على الجنب الأيمن. ولا تسقط الصلاة ما دام العقل حاضرًا.", "musafir": "مسافة القصر مختلف فيها (الجمهور ~80 كم، وشيخ الإسلام ابن تيمية وابن القيم ما يُسمّى عرفًا سفرًا). والقصر سنة مؤكدة للمسافر في الرباعية؛ وأما الجمع فرخصة عند الحاجة لا سنة راتبة في السفر (بخلاف نزول عرفة ومزدلفة فالسنة فيهما الجمع)."};
 
 /* ================= 10 PRAYER TYPES (With Detailed Witr Modes) ================= */
 const WITR_MODES = [
@@ -1602,12 +1613,15 @@ const PRAYER_TYPES = [
     ],
     source: "صحيح مسلم (885 و891)، أبو داود (1149)." },
   { key: "kusuf", title: "8. صلاة الكسوف والخسوف", badge: "ركوعان/ركعة",
-    desc: "ركعتان في كل ركعة قيامان وركوعان وسجدتان مع تطويل القراءة والركوع والسجود.",
+    desc: "صلاة الكسوف والخسوف سنة مؤكدة، وهي ركعتان في كل ركعة منهما قيامان وقراءتان وركوعان وسجودان، مع التطويل المتدرّج من الأطول إلى الأقصر.",
     details: [
-      "يُجهر بالقراءة فيها (عند الجمهور).",
-      "يُستحب الإكثار من الذكر والاستغفار والدعاء والصدقة حتى ينجلي."
+      "الركعة الأولى: تكبيرة الإحرام ← الاستفتاح والاستعاذة ← الفاتحة وسورة طويلة (نحو البقرة أو قدرها) ← الركوع الأول طويلًا ← الرفع والتسميع والتحميد ← القيام الثاني: الفاتحة وسورة دون الأولى (نحو آل عمران أو قدرها) ← الركوع الثاني (نحو ثلثي الأول) ← الرفع ← السجود الأول والثاني مع الإطالة.",
+      "الركعة الثانية: تُفعل مثل الأولى لكن أقصر منها تدريجيًا (القيام الأول نحو النساء، والركوع الثاني نحو ثلثيه، ثم القيام الثاني نحو المائدة، ثم ركوع دون الذي سبقه، ثم السجود طويلًا)، ثم التشهد والتسليم.",
+      "الخلاصة: الجميع ركعتان، في كل ركعة قيامان وقراءتان وركوعان وسجودان، وتُجهر القراءة فيها عند الجمهور.",
+      "صور أخرى جائزة: إن صُلّيت ركعتين كصلاة التطوع صحّت، وقد ورد عن بعض أهل العلم جواز أدائها بثلاث ركوعات في كل ركعة، غير أن الأصح والأثبت في الصحيحين هي صفة الركوعين في كل ركعة.",
+      "يُستحب بعد الصلاة الخطبة والتذكير، والإكثار من التكبير والدعاء والاستغفار والصدقة حتى ينجلي الكسوف أو الخسوف."
     ],
-    source: "صحيح البخاري (1040 و1044)، صحيح مسلم (901)." },
+    source: "صحيح البخاري (1040 و1044 و1065)، صحيح مسلم (901 و907)." },
   { key: "marid", title: "9. صلاة المريض وأصحاب الأعذار", badge: "رخصة",
     desc: "يصلّي المريض قائمًا، فإن لم يستطع فقاعدًا، فإن لم يستطع فعلى جنب يومئ بالركوع والسجود.",
     details: [
@@ -1918,6 +1932,7 @@ function openTypeDetail(key) {
         ${isSch ? schNote : ""}
         ${key === "marid" ? `<button class="btn-primary" style="margin-top:10px; width:100%; justify-content:center;" id="btnGoChairFromMarid">▣ فتح البحث المفصّل بالصور: الصلاة على الكرسي وموضعه في الصف</button>` : ""}
         ${key === "janazah" ? `<button type="button" class="btn-primary" style="margin:10px 0; width:100%; justify-content:center;" id="btnGoJanazahSim">${isEn ? "✦ Launch Guided Janazah Prayer Simulator" : "✦ تشغيل محاكاة صلاة الجنازة بالصوت والحركة"}</button>${renderDhikrCardHTML(ADHKAR_DATA.find(a => a.id === "sp_jan1"))}` : ""}
+        ${key === "kusuf" ? `<button type="button" class="btn-primary" style="margin:10px 0 0; width:100%; justify-content:center;" id="btnGoKusufSim">${isEn ? "◉ Launch Guided Eclipse Prayer Simulator" : "◉ تشغيل محاكاة صلاة الكسوف بالصوت والحركة (سور قصيرة)"}</button>` : ""}
         ${key === "nawafil" ? renderDhikrCardHTML(ADHKAR_DATA.find(a => a.id === "sp_isk1")) : ""}
       </div>`;
     bindDhikrButtons(document.getElementById("typeDetailContent"));
@@ -1926,6 +1941,8 @@ function openTypeDetail(key) {
   if (gcm) gcm.addEventListener("click", () => navTo("viewChair"));
   const gjs = document.getElementById("btnGoJanazahSim");
   if (gjs) gjs.addEventListener("click", () => { stopSimAudio(); simType = "janazah"; simIdx = 0; renderSimView(); navTo("viewSim"); });
+  const gks = document.getElementById("btnGoKusufSim");
+  if (gks) gks.addEventListener("click", () => { stopSimAudio(); simType = "kusuf"; simIdx = 0; renderSimView(); navTo("viewSim"); });
   const tb = document.getElementById("typeModeBeg");
   const ts = document.getElementById("typeModeSch");
   if (tb) tb.addEventListener("click", () => { state.mode = "beginner"; saveState(); applyPrefs(); openTypeDetail(key); });
@@ -2898,7 +2915,7 @@ const I18N_UI = {
     brand: "صلّوا كما رأيتموني أُصلّي",
     langBtn: "EN",
     drawerLang: "Language: English",
-    drawerSub: "الإصدار 1.4.7 • يعمل دون إنترنت",
+    drawerSub: "الإصدار 1.4.8 • يعمل دون إنترنت",
     drawerFoot: "إعداد وتنسيق: أبو مالك هاشم بلقصير الحضرمي",
     nav: { viewHome: "الرئيسية", viewSteps: "المراحل", viewTypes: "الصلوات", viewAdhkar: "الأذكار", viewSearch: "البحث" },
     drawerGroups: ["الأقسام التعليمية", "أدوات ومزايا", "التحديثات والتعريف"],
@@ -2923,7 +2940,7 @@ const I18N_UI = {
     modeBeg: "◈ الوضع المبسّط للمبتدئين",
     modeSch: "✦ الوضع العلمي المفصّل",
     aboutTitle: "◈ حول البرنامج",
-    aboutVer: "الإصدار 1.4.7 • يعمل دون إنترنت",
+    aboutVer: "الإصدار 1.4.8 • يعمل دون إنترنت",
     aboutDesc: "موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.",
     aboutRole: "المنسّق وصاحب الفكرة",
     aboutName: "أبو مالك هاشم بلقصير الحضرمي",
@@ -2967,7 +2984,7 @@ const I18N_UI = {
     modeBeg: "◈ Simplified (Beginners)",
     modeSch: "✦ Detailed Scholarly Mode",
     aboutTitle: "◈ About the App",
-    aboutVer: "Version 1.4.7 • Works Offline",
+    aboutVer: "Version 1.4.8 • Works Offline",
     aboutDesc: "A comprehensive scientific and practical encyclopedia of our Prophet Muhammad's prayer ﷺ from Takbir to Taslim, grounded in authentic evidence from the Quran and Sunnah. Features Beginner and Detailed Scholarly modes, 10 prayer types, 60 verified Adhkar formulas, and Chair Prayer rules with fully head-obscured illustrations.",
     aboutRole: "Coordinator & Concept Creator",
     aboutName: "Abu Malik Hashim Balqaseer Al-Hadrami",
@@ -3745,8 +3762,585 @@ const JANAZAH_STEPS = [
   }
 ];
 
-let simType = "rakah"; // rakah | janazah
-function getActiveSimSteps() { return simType === "janazah" ? JANAZAH_STEPS : SIM_STEPS; }
+const KUSUF_STEPS = [
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • قيام 1",
+    "badgeEn": "Rak'ah 1 • Standing 1",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة الإحرام",
+    "titleEn": "Opening Takbir",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "استقبل القبلة، وانوِ صلاة الكسوف، وارفع يديك حذو منكبيك أو شحمتي أذنيك.",
+    "hintEn": "Face the Qiblah with intention for Eclipse prayer and raise your hands."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • قيام 1",
+    "badgeEn": "Rak'ah 1 • Standing 1",
+    "pose": "hands_chest",
+    "audio": "sc_istiftah_2",
+    "titleAr": "دعاء الاستفتاح",
+    "titleEn": "Opening Supplication",
+    "ar": "«سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَهَ غَيْرُكَ»",
+    "en": "Glory be to You, O Allah, and all praise is Yours. Blessed is Your Name, and exalted is Your Majesty. There is no deity worthy of worship besides You.",
+    "hintAr": "تقول الاستفتاح سرًا ثم تستعيذ بالله من الشيطان الرجيم.",
+    "hintEn": "Recite the opening supplication silently, then seek refuge from Shaytan."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • قيام 1",
+    "badgeEn": "Rak'ah 1 • Standing 1",
+    "pose": "hands_chest",
+    "audio": "sim_fatihah",
+    "titleAr": "القيام الأول — الفاتحة",
+    "titleEn": "1st Standing — al-Fatihah",
+    "ar": "﴿بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ... وَلَا الضَّالِّينَ﴾ آمِينَ",
+    "en": "In the name of Allah, the Most Gracious, the Most Merciful. All praise is due to Allah, Lord of the worlds... Guide us to the straight path. Ameen.",
+    "hintAr": "تُقرأ جهرًا عند الجمهور في صلاة الكسوف.",
+    "hintEn": "Recited aloud according to the majority of scholars."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • قيام 1",
+    "badgeEn": "Rak'ah 1 • Standing 1",
+    "pose": "hands_chest",
+    "audio": "sim_ikhlas",
+    "titleAr": "القيام الأول — سورة قصيرة (مثال)",
+    "titleEn": "1st Standing — Short Surah (Example)",
+    "ar": "﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ﴾",
+    "en": "Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+    "hintAr": "اقتصرت المحاكاة على سورة الإخلاص للتوضيح، والسنة إطالة هذا القيام جدًا نحو سورة البقرة أو قدرها.",
+    "hintEn": "Short surah used for clarity; the Sunnah is a very long recitation (like Surah al-Baqarah)."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • ركوع 1",
+    "badgeEn": "Rak'ah 1 • Ruku' 1",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة الانتقال للركوع الأول",
+    "titleEn": "Takbir for 1st Ruku'",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "انتقل من القيام الأول إلى الركوع الأول.",
+    "hintEn": "Transition from the 1st standing to the 1st bowing."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • ركوع 1",
+    "badgeEn": "Rak'ah 1 • Ruku' 1",
+    "pose": "ruku",
+    "audio": "sim_ruku_3x",
+    "titleAr": "الركوع الأول (3 مرات — مثال)",
+    "titleEn": "1st Ruku' (3× — Example)",
+    "ar": "«سُبْحَانَ رَبِّيَ الْعَظِيمِ» (ثلاث مرات)",
+    "en": "Glory be to my Lord, the Supreme. (3 times)",
+    "hintAr": "السنة إطالة هذا الركوع جدًا نحو مائة تسبيحة.",
+    "hintEn": "The Sunnah is a very long bowing (~100 tasbihs)."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • اعتدال 1",
+    "badgeEn": "Rak'ah 1 • Rising 1",
+    "pose": "standing",
+    "audio": "sc_itidal_1",
+    "titleAr": "الرفع من الركوع الأول (التسميع)",
+    "titleEn": "Rising from 1st Ruku'",
+    "ar": "«سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ»",
+    "en": "Allah hears the one who praises Him.",
+    "hintAr": "ارفع رأسك حتى تعتدل قائمًا.",
+    "hintEn": "Rise upright from the 1st bowing."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • اعتدال 1",
+    "badgeEn": "Rak'ah 1 • Rising 1",
+    "pose": "standing",
+    "audio": "sc_itidal_3",
+    "titleAr": "التحميد بعد الركوع الأول",
+    "titleEn": "Praise after 1st Ruku'",
+    "ar": "«رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ»",
+    "en": "Our Lord, and to You belongs all praise—abundant, pure, and blessed praise.",
+    "hintAr": "بعد الاعتدال لا تهبط للسجود بل تعود للقراءة للقيام الثاني!",
+    "hintEn": "Do NOT go to Sujud yet—return to recitation for the 2nd standing!"
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • قيام 2",
+    "badgeEn": "Rak'ah 1 • Standing 2",
+    "pose": "hands_chest",
+    "audio": "sim_fatihah",
+    "titleAr": "القيام الثاني — الفاتحة (خصوصية الكسوف)",
+    "titleEn": "2nd Standing — al-Fatihah",
+    "ar": "﴿بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ... وَلَا الضَّالِّينَ﴾ آمِينَ",
+    "en": "In the name of Allah, the Most Gracious, the Most Merciful. All praise is due to Allah, Lord of the worlds... Guide us to the straight path. Ameen.",
+    "hintAr": "هذا ما يميّز صلاة الكسوف: قراءة ثانية وقيام ثانٍ في نفس الركعة الأولى.",
+    "hintEn": "This is unique to Eclipse prayer: a 2nd recitation in the same rak'ah."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • قيام 2",
+    "badgeEn": "Rak'ah 1 • Standing 2",
+    "pose": "hands_chest",
+    "audio": "sim_kawthar",
+    "titleAr": "القيام الثاني — سورة قصيرة (مثال)",
+    "titleEn": "2nd Standing — Short Surah (Example)",
+    "ar": "﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ﴾",
+    "en": "Indeed, We have granted you al-Kawthar. So pray to your Lord and sacrifice. Indeed, your enemy is the one cut off.",
+    "hintAr": "مثال تعليمي، والسنة إطالته دون القيام الأول نحو سورة آل عمران أو قدرها.",
+    "hintEn": "Example only; the Sunnah is slightly shorter than the 1st standing (like Aal 'Imran)."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • ركوع 2",
+    "badgeEn": "Rak'ah 1 • Ruku' 2",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة الانتقال للركوع الثاني",
+    "titleEn": "Takbir for 2nd Ruku'",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "اركع الركوع الثاني من الركعة الأولى.",
+    "hintEn": "Bow for the 2nd Ruku' of the 1st rak'ah."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • ركوع 2",
+    "badgeEn": "Rak'ah 1 • Ruku' 2",
+    "pose": "ruku",
+    "audio": "sim_ruku_3x",
+    "titleAr": "الركوع الثاني (3 مرات — مثال)",
+    "titleEn": "2nd Ruku' (3× — Example)",
+    "ar": "«سُبْحَانَ رَبِّيَ الْعَظِيمِ» (ثلاث مرات)",
+    "en": "Glory be to my Lord, the Supreme. (3 times)",
+    "hintAr": "السنة أن يكون بقدر ثلثي الركوع الأول تقريبًا.",
+    "hintEn": "The Sunnah is roughly two-thirds the length of the 1st bowing."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • اعتدال 2",
+    "badgeEn": "Rak'ah 1 • Rising 2",
+    "pose": "standing",
+    "audio": "sc_itidal_1",
+    "titleAr": "الرفع من الركوع الثاني (التسميع)",
+    "titleEn": "Rising from 2nd Ruku'",
+    "ar": "«سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ»",
+    "en": "Allah hears the one who praises Him.",
+    "hintAr": "ارفع رأسك حتى تعتدل قائمًا.",
+    "hintEn": "Rise upright from the 2nd bowing."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • اعتدال 2",
+    "badgeEn": "Rak'ah 1 • Rising 2",
+    "pose": "standing",
+    "audio": "sc_itidal_3",
+    "titleAr": "التحميد بعد الركوع الثاني",
+    "titleEn": "Praise after 2nd Ruku'",
+    "ar": "«رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ»",
+    "en": "Our Lord, and to You belongs all praise—abundant, pure, and blessed praise.",
+    "hintAr": "الآن تهبط للسجود الأول من الركعة الأولى.",
+    "hintEn": "Now proceed to the 1st prostration of Rak'ah 1."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • سجود",
+    "badgeEn": "Rak'ah 1 • Sujud",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة الانتقال للسجود الأول",
+    "titleEn": "Takbir for 1st Sujud",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "اهبط على أعضائك السبعة للسجود الأول.",
+    "hintEn": "Go down into the 1st prostration."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • سجود",
+    "badgeEn": "Rak'ah 1 • Sujud",
+    "pose": "sujud",
+    "audio": "sim_sujud_3x",
+    "titleAr": "السجدة الأولى (3 مرات — مثال)",
+    "titleEn": "1st Sujud (3× — Example)",
+    "ar": "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاث مرات)",
+    "en": "Glory be to my Lord, the Most High. (3 times)",
+    "hintAr": "السنة إطالة السجود في صلاة الكسوف.",
+    "hintEn": "The Sunnah is to prolong the prostration."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • جلوس",
+    "badgeEn": "Rak'ah 1 • Sitting",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة الرفع من السجود",
+    "titleEn": "Takbir to Sit",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "ارفع رأسك واجلس بين السجدتين.",
+    "hintEn": "Rise to sit between the two prostrations."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • جلوس",
+    "badgeEn": "Rak'ah 1 • Sitting",
+    "pose": "sit",
+    "audio": "sim_between_3x",
+    "titleAr": "الجلوس بين السجدتين (3 مرات)",
+    "titleEn": "Sitting Between Sujuds (3×)",
+    "ar": "«رَبِّ اغْفِرْ لِي» (ثلاث مرات)",
+    "en": "My Lord, forgive me. (3 times)",
+    "hintAr": "طمأنينة تامة قبل السجدة الثانية.",
+    "hintEn": "Sit calmly before the 2nd prostration."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • سجود",
+    "badgeEn": "Rak'ah 1 • Sujud",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة الانتقال للسجدة الثانية",
+    "titleEn": "Takbir for 2nd Sujud",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "اهبط للسجدة الثانية.",
+    "hintEn": "Go down into the 2nd prostration."
+  },
+  {
+    "rakah": 1,
+    "badgeAr": "الركعة 1 • سجود",
+    "badgeEn": "Rak'ah 1 • Sujud",
+    "pose": "sujud",
+    "audio": "sim_sujud_3x",
+    "titleAr": "السجدة الثانية (3 مرات — مثال)",
+    "titleEn": "2nd Sujud (3× — Example)",
+    "ar": "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاث مرات)",
+    "en": "Glory be to my Lord, the Most High. (3 times)",
+    "hintAr": "أطِل السجدة الثانية ثم قم للركعة الثانية.",
+    "hintEn": "Prolong the 2nd prostration, then stand for Rak'ah 2."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • قيام 1",
+    "badgeEn": "Rak'ah 2 • Standing 1",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة القيام للركعة الثانية",
+    "titleEn": "Takbir for Rak'ah 2",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "نهض للركعة الثانية: وتُفعل مثل الأولى لكن أقصر منها تدريجيًا.",
+    "hintEn": "Stand for Rak'ah 2: same pattern, progressively shorter."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • قيام 1",
+    "badgeEn": "Rak'ah 2 • Standing 1",
+    "pose": "hands_chest",
+    "audio": "sim_fatihah",
+    "titleAr": "القيام الأول (ر2) — الفاتحة",
+    "titleEn": "1st Standing (R2) — al-Fatihah",
+    "ar": "﴿بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ... وَلَا الضَّالِّينَ﴾ آمِينَ",
+    "en": "In the name of Allah, the Most Gracious, the Most Merciful. All praise is due to Allah, Lord of the worlds... Guide us to the straight path. Ameen.",
+    "hintAr": "اقرأ الفاتحة في القيام الأول من الركعة الثانية.",
+    "hintEn": "Recite al-Fatihah in the 1st standing of Rak'ah 2."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • قيام 1",
+    "badgeEn": "Rak'ah 2 • Standing 1",
+    "pose": "hands_chest",
+    "audio": "sim_ikhlas",
+    "titleAr": "القيام الأول (ر2) — سورة قصيرة (مثال)",
+    "titleEn": "1st Standing (R2) — Short Surah",
+    "ar": "﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ﴾",
+    "en": "Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+    "hintAr": "مثال تعليمي، والسنة نحو سورة النساء أو قدرها.",
+    "hintEn": "Example only; the Sunnah is roughly like Surah al-Nisa'."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • ركوع 1",
+    "badgeEn": "Rak'ah 2 • Ruku' 1",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة الركوع الأول (ر2)",
+    "titleEn": "Takbir for 1st Ruku' (R2)",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "انتقل للركوع الأول من الركعة الثانية.",
+    "hintEn": "Bow for the 1st Ruku' of Rak'ah 2."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • ركوع 1",
+    "badgeEn": "Rak'ah 2 • Ruku' 1",
+    "pose": "ruku",
+    "audio": "sim_ruku_3x",
+    "titleAr": "الركوع الأول (ر2) (3 مرات — مثال)",
+    "titleEn": "1st Ruku' (R2) (3×)",
+    "ar": "«سُبْحَانَ رَبِّيَ الْعَظِيمِ» (ثلاث مرات)",
+    "en": "Glory be to my Lord, the Supreme. (3 times)",
+    "hintAr": "السنة نحو ثلثي الركوع الثاني من الركعة الأولى.",
+    "hintEn": "Roughly two-thirds of the previous bowing."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • اعتدال 1",
+    "badgeEn": "Rak'ah 2 • Rising 1",
+    "pose": "standing",
+    "audio": "sc_itidal_1",
+    "titleAr": "الرفع من الركوع الأول (ر2)",
+    "titleEn": "Rising from 1st Ruku' (R2)",
+    "ar": "«سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ»",
+    "en": "Allah hears the one who praises Him.",
+    "hintAr": "اعتدل قائمًا.",
+    "hintEn": "Rise upright."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • اعتدال 1",
+    "badgeEn": "Rak'ah 2 • Rising 1",
+    "pose": "standing",
+    "audio": "sc_itidal_3",
+    "titleAr": "التحميد (ر2 — بعد الأول)",
+    "titleEn": "Praise after 1st Ruku' (R2)",
+    "ar": "«رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ»",
+    "en": "Our Lord, and to You belongs all praise—abundant, pure, and blessed praise.",
+    "hintAr": "عد إلى القراءة للقيام الثاني في الركعة الثانية.",
+    "hintEn": "Return to recitation for the 2nd standing of Rak'ah 2."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • قيام 2",
+    "badgeEn": "Rak'ah 2 • Standing 2",
+    "pose": "hands_chest",
+    "audio": "sim_fatihah",
+    "titleAr": "القيام الثاني (ر2) — الفاتحة",
+    "titleEn": "2nd Standing (R2) — al-Fatihah",
+    "ar": "﴿بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ... وَلَا الضَّالِّينَ﴾ آمِينَ",
+    "en": "In the name of Allah, the Most Gracious, the Most Merciful. All praise is due to Allah, Lord of the worlds... Guide us to the straight path. Ameen.",
+    "hintAr": "اقرأ الفاتحة للقيام الثاني في الركعة الثانية.",
+    "hintEn": "Recite al-Fatihah for the 2nd standing of Rak'ah 2."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • قيام 2",
+    "badgeEn": "Rak'ah 2 • Standing 2",
+    "pose": "hands_chest",
+    "audio": "sim_kawthar",
+    "titleAr": "القيام الثاني (ر2) — سورة قصيرة (مثال)",
+    "titleEn": "2nd Standing (R2) — Short Surah",
+    "ar": "﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ﴾",
+    "en": "Indeed, We have granted you al-Kawthar. So pray to your Lord and sacrifice. Indeed, your enemy is the one cut off.",
+    "hintAr": "مثال تعليمي، والسنة نحو سورة المائدة أو قدرها.",
+    "hintEn": "Example only; the Sunnah is roughly like Surah al-Ma'idah."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • ركوع 2",
+    "badgeEn": "Rak'ah 2 • Ruku' 2",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة الركوع الثاني (ر2)",
+    "titleEn": "Takbir for 2nd Ruku' (R2)",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "اركع الركوع الرابع والأخير في صلاة الكسوف.",
+    "hintEn": "Bow for the 4th and final Ruku' of Eclipse prayer."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • ركوع 2",
+    "badgeEn": "Rak'ah 2 • Ruku' 2",
+    "pose": "ruku",
+    "audio": "sim_ruku_3x",
+    "titleAr": "الركوع الثاني (ر2) (3 مرات — مثال)",
+    "titleEn": "2nd Ruku' (R2) (3×)",
+    "ar": "«سُبْحَانَ رَبِّيَ الْعَظِيمِ» (ثلاث مرات)",
+    "en": "Glory be to my Lord, the Supreme. (3 times)",
+    "hintAr": "أقصر من الذي قبله قليلًا.",
+    "hintEn": "Slightly shorter than the previous bowing."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • اعتدال 2",
+    "badgeEn": "Rak'ah 2 • Rising 2",
+    "pose": "standing",
+    "audio": "sc_itidal_1",
+    "titleAr": "الرفع من الركوع الثاني (ر2)",
+    "titleEn": "Rising from 2nd Ruku' (R2)",
+    "ar": "«سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ»",
+    "en": "Allah hears the one who praises Him.",
+    "hintAr": "اعتدل قائمًا.",
+    "hintEn": "Rise upright."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • اعتدال 2",
+    "badgeEn": "Rak'ah 2 • Rising 2",
+    "pose": "standing",
+    "audio": "sc_itidal_3",
+    "titleAr": "التحميد (ر2 — بعد الثاني)",
+    "titleEn": "Praise after 2nd Ruku' (R2)",
+    "ar": "«رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ»",
+    "en": "Our Lord, and to You belongs all praise—abundant, pure, and blessed praise.",
+    "hintAr": "اهبط الآن للسجود الأول من الركعة الثانية.",
+    "hintEn": "Proceed to the 1st prostration of Rak'ah 2."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • سجود",
+    "badgeEn": "Rak'ah 2 • Sujud",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة السجود الأول (ر2)",
+    "titleEn": "Takbir for 1st Sujud (R2)",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "اهبط للسجدة الأولى.",
+    "hintEn": "Go down into the 1st prostration."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • سجود",
+    "badgeEn": "Rak'ah 2 • Sujud",
+    "pose": "sujud",
+    "audio": "sim_sujud_3x",
+    "titleAr": "السجدة الأولى (ر2) (3 مرات)",
+    "titleEn": "1st Sujud (R2) (3×)",
+    "ar": "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاث مرات)",
+    "en": "Glory be to my Lord, the Most High. (3 times)",
+    "hintAr": "أطِل السجدة الأولى.",
+    "hintEn": "Prolong the 1st prostration."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • جلوس",
+    "badgeEn": "Rak'ah 2 • Sitting",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة الرفع للجلوس (ر2)",
+    "titleEn": "Takbir to Sit (R2)",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "اجلس بين السجدتين.",
+    "hintEn": "Sit between the two prostrations."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • جلوس",
+    "badgeEn": "Rak'ah 2 • Sitting",
+    "pose": "sit",
+    "audio": "sim_between_3x",
+    "titleAr": "الجلوس بين السجدتين (ر2) (3 مرات)",
+    "titleEn": "Sitting Between Sujuds (R2)",
+    "ar": "«رَبِّ اغْفِرْ لِي» (ثلاث مرات)",
+    "en": "My Lord, forgive me. (3 times)",
+    "hintAr": "طمأنينة قبل السجدة الأخيرة.",
+    "hintEn": "Sit calmly before the final prostration."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • سجود",
+    "badgeEn": "Rak'ah 2 • Sujud",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة السجود الثاني (ر2)",
+    "titleEn": "Takbir for 2nd Sujud (R2)",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "اهبط للسجدة الأخيرة.",
+    "hintEn": "Go down into the final prostration."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • سجود",
+    "badgeEn": "Rak'ah 2 • Sujud",
+    "pose": "sujud",
+    "audio": "sim_sujud_3x",
+    "titleAr": "السجدة الثانية (ر2) (3 مرات)",
+    "titleEn": "2nd Sujud (R2) (3×)",
+    "ar": "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاث مرات)",
+    "en": "Glory be to my Lord, the Most High. (3 times)",
+    "hintAr": "أطِل السجدة الأخيرة.",
+    "hintEn": "Prolong the final prostration."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • التشهد",
+    "badgeEn": "Rak'ah 2 • Tashahhud",
+    "pose": "takbir",
+    "audio": "sim_takbir",
+    "titleAr": "تكبيرة الجلوس للتشهد",
+    "titleEn": "Takbir for Tashahhud",
+    "ar": "«اللَّهُ أَكْبَرُ»",
+    "en": "Allah is the Greatest.",
+    "hintAr": "اجلس للتشهد الأخير.",
+    "hintEn": "Sit for the final Tashahhud."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • التشهد",
+    "badgeEn": "Rak'ah 2 • Tashahhud",
+    "pose": "sit",
+    "audio": "sc_tashahhud_first_1",
+    "titleAr": "التشهد الأخير",
+    "titleEn": "Final Tashahhud",
+    "ar": "«التَّحِيَّاتُ لِلَّهِ، وَالصَّلَوَاتُ، وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ»",
+    "en": "All greetings, prayers, and pure good words belong to Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings... I bear witness that there is no deity worthy of worship except Allah, and I bear witness that Muhammad is His servant and Messenger.",
+    "hintAr": "اقرأ التحيات والتشهد.",
+    "hintEn": "Recite the Tashahhud."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "الركعة 2 • التشهد",
+    "badgeEn": "Rak'ah 2 • Tashahhud",
+    "pose": "sit",
+    "audio": "sc_tashahhud_last_1",
+    "titleAr": "الصلاة الإبراهيمية",
+    "titleEn": "Salawat Ibrahimiyyah",
+    "ar": "«اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ»",
+    "en": "O Allah, send prayers upon Muhammad and upon the family of Muhammad, as You sent prayers upon Ibrahim... O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim...",
+    "hintAr": "صلِّ على النبي ﷺ ثم استعذ بالله من الأربع وادعُ بما شئت.",
+    "hintEn": "Send blessings on the Prophet ﷺ and make du'a before Taslim."
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "التسليمة الأولى",
+    "badgeEn": "1st Taslim (Right)",
+    "pose": "taslim_right",
+    "audio": "sc_taslim_1",
+    "titleAr": "التسليمة الأولى عن اليمين",
+    "titleEn": "1st Taslim (Right)",
+    "ar": "«السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ»",
+    "en": "Peace and mercy of Allah be upon you.",
+    "hintAr": "التفت برأسك إلى اليمين.",
+    "hintEn": "Turn your head clearly to the right.",
+    "animClass": "turn-right"
+  },
+  {
+    "rakah": 2,
+    "badgeAr": "التسليمة الثانية",
+    "badgeEn": "2nd Taslim (Left)",
+    "pose": "taslim_left",
+    "audio": "sc_taslim_1",
+    "titleAr": "التسليمة الثانية عن اليسار",
+    "titleEn": "2nd Taslim (Left)",
+    "ar": "«السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ»",
+    "en": "Peace and mercy of Allah be upon you.",
+    "hintAr": "التفت برأسك إلى اليسار. ثم يُخطَب الناس ويُكثر من الدعاء والصدقة حتى ينجلي الكسوف.",
+    "hintEn": "Turn your head left. Afterward, deliver a brief reminder and continue supplicating until the eclipse clears.",
+    "animClass": "turn-left"
+  }
+];
+
+let simType = "rakah"; // rakah | janazah | kusuf
+function getActiveSimSteps() { return simType === "janazah" ? JANAZAH_STEPS : (simType === "kusuf" ? KUSUF_STEPS : SIM_STEPS); }
 let simIdx = 0;
 let simPlayingAll = false;
 let simAudio = null;
@@ -3768,15 +4362,20 @@ function renderSimView() {
   if (simIdx >= steps.length) simIdx = 0;
   const step = steps[simIdx] || steps[0];
   const isJan = simType === "janazah";
+  const isKus = simType === "kusuf";
   const tR = document.getElementById("simTabRakah");
   const tJ = document.getElementById("simTabJanazah");
-  if (tR) { tR.classList.toggle("active", !isJan); tR.textContent = isEn ? "◈ 2 Rak'ahs" : "◈ ركعتان كاملتان"; }
-  if (tJ) { tJ.classList.toggle("active", isJan); tJ.textContent = isEn ? "✦ Janazah Prayer" : "✦ صلاة الجنازة"; }
+  const tK = document.getElementById("simTabKusuf");
+  if (tR) { tR.classList.toggle("active", simType === "rakah"); tR.textContent = isEn ? "◈ 2 Rak'ahs" : "◈ ركعتان"; }
+  if (tJ) { tJ.classList.toggle("active", isJan); tJ.textContent = isEn ? "✦ Janazah" : "✦ الجنازة"; }
+  if (tK) { tK.classList.toggle("active", isKus); tK.textContent = isEn ? "◉ Eclipse" : "◉ الكسوف"; }
   document.getElementById("simBackBtn").textContent = isEn ? "← Home" : "→ الرئيسية";
   document.getElementById("simPageTitle").textContent = isJan
     ? (isEn ? "Funeral Prayer (Janazah) Simulator" : "محاكاة صلاة الجنازة بالصوت والحركة")
-    : (isEn ? "2-Rak'ah Guided Prayer" : "محاكاة ركعتين بالصوت والحركة");
-  document.getElementById("simRakahBadge").textContent = isJan
+    : (isKus
+      ? (isEn ? "Eclipse Prayer (Kusuf) Simulator" : "محاكاة صلاة الكسوف (بسور قصيرة)")
+      : (isEn ? "2-Rak'ah Guided Prayer" : "محاكاة ركعتين بالصوت والحركة"));
+  document.getElementById("simRakahBadge").textContent = (isJan || isKus)
     ? (isEn ? step.badgeEn : step.badgeAr)
     : (isEn ? `Rak'ah ${step.rakah}` : (step.rakah === 1 ? "الركعة الأولى" : "الركعة الثانية"));
   document.getElementById("simStepCountBadge").textContent = `${simIdx + 1} / ${steps.length}`;
@@ -3837,7 +4436,7 @@ function playCurrentSimStep() {
         }, 700);
       } else {
         stopSimAudio();
-        showToast(simType === "janazah" ? (isEn ? "Janazah prayer completed!" : "اكتملت صلاة الجنازة — رحم الله موتى المسلمين ✓") : (isEn ? "Two rak'ahs completed!" : "اكتملت الركعتان — تقبّل الله طاعتكم ✓"));
+        showToast(simType === "janazah" ? (isEn ? "Janazah prayer completed!" : "اكتملت صلاة الجنازة — رحم الله موتى المسلمين ✓") : (simType === "kusuf" ? (isEn ? "Eclipse prayer completed!" : "اكتملت صلاة الكسوف — تقبّل الله طاعتكم ✓") : (isEn ? "Two rak'ahs completed!" : "اكتملت الركعتان — تقبّل الله طاعتكم ✓")));
       }
     };
     a.onerror = () => { stopSimAudio(); showToast(isEn ? "Audio file unavailable" : "تعذّر تشغيل المقطع الصوتي"); };
@@ -3852,6 +4451,8 @@ const _simTabRakah = document.getElementById("simTabRakah");
 const _simTabJanazah = document.getElementById("simTabJanazah");
 if (_simTabRakah) _simTabRakah.addEventListener("click", () => { stopSimAudio(); simType = "rakah"; simIdx = 0; renderSimView(); });
 if (_simTabJanazah) _simTabJanazah.addEventListener("click", () => { stopSimAudio(); simType = "janazah"; simIdx = 0; renderSimView(); });
+const _simTabKusuf = document.getElementById("simTabKusuf");
+if (_simTabKusuf) _simTabKusuf.addEventListener("click", () => { stopSimAudio(); simType = "kusuf"; simIdx = 0; renderSimView(); });
 const _simPlayBtn = document.getElementById("simPlayBtn");
 if (_simPlayBtn) _simPlayBtn.addEventListener("click", () => {
   if (simPlayingAll) { stopSimAudio(); renderSimView(); }
