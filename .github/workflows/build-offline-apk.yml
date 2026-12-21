@@ -25,6 +25,8 @@ jobs:
           cp manifest.json android-offline/app/src/main/assets/www/
           rm -rf android-offline/app/src/main/assets/www/icons
           cp -r icons android-offline/app/src/main/assets/www/icons
+          rm -rf android-offline/app/src/main/assets/www/audio
+          cp -r audio android-offline/app/src/main/assets/www/audio
           mkdir -p android-offline/app/src/main/res/mipmap-xxxhdpi
           cp icons/icon-512.png android-offline/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
           cp icons/icon-maskable-512.png android-offline/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
