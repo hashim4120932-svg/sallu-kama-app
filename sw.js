@@ -1,4 +1,4 @@
-const CACHE_NAME = "sallu-kama-pwa-v1.4.9";
+const CACHE_NAME = "sallu-kama-pwa-v1.5.0";
 const APP_SHELL = [
   "./",
   "./index.html",

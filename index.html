@@ -598,6 +598,214 @@
 }
 .sim-pose-wrap.turn-right img { animation: simTurnRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .sim-pose-wrap.turn-left img { animation: simTurnLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ===== v1.5.0: Sahw Simulator, Common Mistakes & Share Card ===== */
+.sahw-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (max-width: 420px) {
+  .sahw-grid { grid-template-columns: 1fr; }
+}
+.sahw-opt {
+  text-align: inherit;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  color: var(--text);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.sahw-opt.active {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, rgba(15,76,58,0.09), rgba(184,142,34,0.09));
+}
+.sahw-opt-title {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--primary);
+  margin-bottom: 3px;
+}
+.sahw-opt-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.sahw-badge-before {
+  display: inline-block;
+  background: rgba(15,76,58,0.12);
+  color: var(--primary);
+  border: 1px solid rgba(15,76,58,0.35);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+.sahw-badge-after {
+  display: inline-block;
+  background: rgba(184,142,34,0.16);
+  color: #8a6408;
+  border: 1px solid rgba(184,142,34,0.45);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+[data-theme="dark"] .sahw-badge-after { color: #e2be5a; }
+.mistake-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.mistake-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0;
+}
+@media (max-width: 440px) {
+  .mistake-row { grid-template-columns: 1fr; }
+}
+.mistake-bad {
+  background: rgba(158,42,43,0.07);
+  border: 1px solid rgba(158,42,43,0.28);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.mistake-good {
+  background: rgba(15,76,58,0.08);
+  border: 1px solid rgba(15,76,58,0.28);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.mistake-bad strong { color: #9e2a2b; display: block; margin-bottom: 3px; }
+[data-theme="dark"] .mistake-bad strong { color: #f08080; }
+.mistake-good strong { color: var(--primary); display: block; margin-bottom: 3px; }
+.share-card-preview {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  display: block;
+  margin: 0 auto 12px;
+}
+
+
+.sahw-sim-box {
+  margin: 12px 0;
+  border: 1.5px solid var(--primary);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 76, 58, 0.08);
+}
+.sahw-sim-head {
+  background: linear-gradient(135deg, #0f4c3a, #176b52);
+  color: #fff;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.sahw-sim-stage {
+  padding: 14px;
+  text-align: center;
+}
+.sahw-sim-frame {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sahw-sim-frame img {
+  max-height: 175px;
+  max-width: 100%;
+  border-radius: 10px;
+  object-fit: contain;
+  animation: sahwFadeIn 0.35s ease;
+}
+@keyframes sahwFadeIn {
+  from { opacity: 0.25; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.sahw-sim-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 10px 0 4px;
+}
+.sahw-sim-dhikr {
+  font-family: "Amiri", Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--text);
+  margin: 4px 0;
+  line-height: 1.7;
+}
+.sahw-sim-progress {
+  height: 6px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.sahw-sim-progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  transition: width 0.35s ease;
+}
+.sahw-sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 8px;
+}
+.sahw-sim-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  margin-top: 10px;
+}
+.sahw-sim-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sahw-sim-dot.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.sahw-sim-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
 </style>
 </head>
 <body>
@@ -733,6 +941,27 @@
         <h3>أحكام الصلاة على الكرسي وموضعه في الصف</h3>
         <p>متى تجوز؟ ركنية القيام والسجود، أخطاء تبطل الصلاة، ومحاذاة الكرسي في صف الجماعة بالرسوم.</p>
       </button>
+
+      <div class="nav-grid" style="margin-top:10px;">
+        <button class="nav-card" data-nav="viewSahw" style="border-color:rgba(15,76,58,0.4);">
+          <div class="nav-card-top">
+            <span class="nav-icon">◈</span>
+            <span class="pill primary">تفاعلي</span>
+          </div>
+          <h3>محاكي سجود السهو</h3>
+          <p>اختر حالة السهو لتعرف فورًا: قبل السلام أم بعده مع الدليل.</p>
+        </button>
+
+        <button class="nav-card" data-nav="viewMistakes" style="border-color:rgba(184,142,34,0.45);">
+          <div class="nav-card-top">
+            <span class="nav-icon" style="background:rgba(158,42,43,0.1); color:#9e2a2b;">✕</span>
+            <span class="pill gold">8 مقارنة</span>
+          </div>
+          <h3>الأخطاء الشائعة</h3>
+          <p>مقارنة واضحة بين الخطأ الشائع والصفة الصحيحة والدليل.</p>
+        </button>
+      </div>
+
 
       <div class="disclaimer-bar">
         <strong>تنبيه علمي منهجي:</strong> يعتمد هذا المشروع التأسيسي على كتب «صفة صلاة النبي ﷺ» للألباني، و«زاد المعاد» لابن القيم، و«كيفية صلاة النبي ﷺ» لابن باز، و«الشرح الممتع» لابن عثيمين، والصحيحين والسنن. الرسوم التوضيحية بلا ملامح وجه ووسيلة للشرح فقط ولا يُبنى عليها حكم شرعي مستقل، ويُعرض المحتوى للمراجعة العلمية من متخصصين قبل النشر العام.
@@ -871,6 +1100,26 @@
       <div id="chairContent"></div>
     </section>
 
+    <!-- SUJUD AS-SAHW INTERACTIVE VIEW -->
+    <section id="viewSahw" class="hidden">
+      <div class="sub-header">
+        <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
+        <strong id="sahwHeaderTitle">محاكي سجود السهو</strong>
+        <span class="pill primary" id="sahwHeaderPill">تفاعلي</span>
+      </div>
+      <div id="sahwContent"></div>
+    </section>
+
+    <!-- COMMON MISTAKES VIEW -->
+    <section id="viewMistakes" class="hidden">
+      <div class="sub-header">
+        <button class="small-btn" data-nav="viewHome">→ الرئيسية</button>
+        <strong id="mistakesHeaderTitle">الأخطاء الشائعة في الصلاة</strong>
+        <span class="pill gold" id="mistakesHeaderPill">8 مقارنة</span>
+      </div>
+      <div id="mistakesContent"></div>
+    </section>
+
   
   <section id="viewSim" class="view">
     <div class="sub-header">
@@ -915,7 +1164,7 @@
     <div class="drawer-head">
       <div>
         <div class="drawer-head-title">صلّوا كما رأيتموني أُصلّي</div>
-        <div class="drawer-head-sub">الإصدار 1.4.9 • يعمل دون إنترنت</div>
+        <div class="drawer-head-sub">الإصدار 1.5.0 • يعمل دون إنترنت</div>
       </div>
       <button class="drawer-close" id="btnCloseDrawer" aria-label="إغلاق القائمة">×</button>
     </div>
@@ -928,6 +1177,8 @@
       <button class="drawer-item" data-dnav="viewAdhkar"><span class="drawer-ico">◉</span><span>موسوعة أذكار الصلاة</span><span class="drawer-badge">60</span></button>
       <button class="drawer-item" data-dnav="viewChair"><span class="drawer-ico">◫</span><span>الصلاة على الكرسي وموضعه</span><span class="drawer-badge">صور</span></button>
       <button class="drawer-item" data-dnav="viewCompare"><span class="drawer-ico">◩</span><span>المقارنات العلمية وتنوع السنة</span></button>
+      <button class="drawer-item" data-dnav="viewSahw"><span class="drawer-ico">◈</span><span>محاكي سجود السهو</span><span class="drawer-badge">جديد</span></button>
+      <button class="drawer-item" data-dnav="viewMistakes"><span class="drawer-ico">✕</span><span>الأخطاء الشائعة في الصلاة</span><span class="drawer-badge">8</span></button>
 
       <div class="drawer-divider"></div>
       <div class="drawer-group-label">أدوات ومزايا</div>
@@ -1020,7 +1271,7 @@
       </div>
       <div style="width:58px; height:58px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#0f4c3a,#176b52); color:#f2d179; display:grid; place-items:center; font-size:26px; font-weight:800;">۞</div>
       <h3 style="font-size:1.22rem; margin:0 0 4px; color:var(--primary);">صلّوا كما رأيتموني أُصلّي</h3>
-      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.4.9 • يعمل دون إنترنت</div>
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">الإصدار 1.5.0 • يعمل دون إنترنت</div>
       <p style="font-size:0.9rem; color:var(--text); margin:0 0 14px; line-height:1.8;">
         موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.
       </p>
@@ -1077,13 +1328,39 @@
 
   <div id="toast" class="toast"></div>
 
-<script>
+
+  <!-- SHARE CARD MODAL (v1.5.0) -->
+  <div id="shareCardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="مشاركة بطاقة علمية">
+    <div class="modal-box" style="max-width:420px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong id="shareModalTitle" style="font-size:1rem; color:var(--primary);">▣ بطاقة علمية جاهزة للمشاركة</strong>
+        <button type="button" class="icon-btn" id="btnCloseShareCard" aria-label="إغلاق">×</button>
+      </div>
+      <img id="shareCardImg" class="share-card-preview" alt="معاينة البطاقة" />
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="small-btn active" id="btnShareCardNative">◈ مشاركة الصورة</button>
+        <button type="button" class="small-btn" id="btnDownloadCardPng">↓ حفظ كصورة PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
 /* ================= CONFIG & STATE ================= */
-const APP_VERSION = "1.4.9";
+const APP_VERSION = "1.5.0";
 const STATE_KEY = "sallu_kama_state_v1";
 const SEEN_VER_KEY = "sallu_kama_seen_ver";
 
 const CHANGELOG = [
+  {
+    version: "1.5.0",
+    label: "سجود السهو والأخطاء الشائعة وبطاقات المشاركة",
+    date: "ديسمبر 2026",
+    items: [
+      "إضافة محاكي «سجود السهو» التفاعلي لتحديد موضع السجود (قبل السلام أم بعده) حسب الحالة مع الأدلة الصحيحة.",
+      "إضافة قسم «الأخطاء الشائعة في الصلاة» للمقارنة البصرية الواضحة بين الخطأ والصفة الصحيحة.",
+      "إضافة زر «▣ مشاركة كصورة» داخل كل مرحلة لتوليد بطاقة علمية أنيقة جاهزة للمشاركة دون إنترنت."
+    ]
+  },
   {
     version: "1.4.9",
     label: "عدّاد الزيارات الخفيف",
@@ -1689,8 +1966,9 @@ const COMPARISONS = [
 ];
 
 /* ================= NAVIGATION & RENDERING ================= */
-const ALL_VIEWS = ["viewHome", "viewSteps", "viewStepDetail", "viewTypes", "viewTypeDetail", "viewAdhkar", "viewCompare", "viewSearch", "viewFavorites", "viewChair"];
+const ALL_VIEWS = ["viewHome", "viewSteps", "viewStepDetail", "viewTypes", "viewTypeDetail", "viewAdhkar", "viewCompare", "viewSearch", "viewFavorites", "viewChair", "viewSahw", "viewMistakes"];
 function navTo(viewId) {
+  if (viewId !== "viewSahw" && typeof stopSahwSim === "function") stopSahwSim();
   ALL_VIEWS.forEach(v => document.getElementById(v).classList.toggle("hidden", v !== viewId));
   document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === viewId));
   document.querySelectorAll("[data-dnav]").forEach(b => b.classList.toggle("active", b.dataset.dnav === viewId));
@@ -1703,6 +1981,8 @@ function navTo(viewId) {
   if (viewId === "viewCompare") renderCompareView();
   if (viewId === "viewFavorites") renderFavoritesView();
   if (viewId === "viewChair") renderChairView();
+  if (viewId === "viewSahw") renderSahwView();
+  if (viewId === "viewMistakes") renderMistakesView();
 }
 
 function applyPrefs() {
@@ -1762,7 +2042,7 @@ function openStage(id) {
         <div class="diagram-box">${getPoseIllustration(s.pose, en.title)}<div class="diagram-caption">Head-obscured educational illustration — follow the authentic texts</div></div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <strong style="color:var(--primary);">${isSch ? "✦ Detailed Scholarly View" : "◈ Simple Step"}</strong>
-          <button class="small-btn ${done ? "active" : ""}" id="sdDone">${done ? "Completed ✓" : "Mark Complete"}</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;"><button type="button" class="small-btn active" id="sdShareCard" style="background:var(--gold); color:#1a1507; border-color:var(--gold); font-weight:800;">▣ Share Card</button><button class="small-btn ${done ? "active" : ""}" id="sdDone">${done ? "Completed ✓" : "Mark Complete"}</button></div>
         </div>
         ${isSch ? `
           <div class="evidence-box" style="margin-bottom:8px;"><strong style="display:block; color:var(--primary); margin-bottom:4px;">◈ Fiqh Ruling</strong>${en.ruling}</div>
@@ -1779,9 +2059,10 @@ function openStage(id) {
     document.getElementById("sdBeg").addEventListener("click", () => { state.mode="beginner"; saveState(); applyPrefs(); openStepDetail(id); });
     document.getElementById("sdSch").addEventListener("click", () => { state.mode="scholarly"; saveState(); applyPrefs(); openStepDetail(id); });
     document.getElementById("sdDone").addEventListener("click", () => { toggleStageDone(id); openStepDetail(id); });
+    document.getElementById("sdShareCard").addEventListener("click", () => openStepShareCard(id));
     if (id > 1) document.getElementById("sdPrev").addEventListener("click", () => openStepDetail(id - 1));
     if (id < 23) document.getElementById("sdNext").addEventListener("click", () => openStepDetail(id + 1));
-    bindDhikrButtons(document.getElementById("stepDetailContent"));
+  bindDhikrButtons(document.getElementById("stepDetailContent"));
     navTo("viewStepDetail");
     return;
   }
@@ -1833,7 +2114,7 @@ function openStage(id) {
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
         <strong style="color:var(--primary);">${isSch ? "✦ العرض العلمي المفصّل" : "◈ الشرح المبسّط"}</strong>
-        <button class="small-btn ${isDone ? "active" : ""}" id="btnToggleStepDone">${isDone ? "✓ مكتملة" : "تحديد كمكتملة"}</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;"><button type="button" class="small-btn active" id="btnStepShareCard" style="background:var(--gold); color:#1a1507; border-color:var(--gold); font-weight:800;">▣ مشاركة كصورة</button><button class="small-btn ${isDone ? "active" : ""}" id="btnToggleStepDone">${isDone ? "✓ مكتملة" : "تحديد كمكتملة"}</button></div>
       </div>
       ${bodyHtml}
       ${linked.length ? `<h4 style="margin:12px 0 6px; color:var(--primary);">${isSch ? `جميع الصيغ الثابتة في هذا الموضع (${allLinked.length}):` : `الأذكار المشهورة (${linked.length} من ${allLinked.length} — فعّل الوضع العلمي لعرض جميع الصيغ):`}</h4>` + linked.map(renderDhikrCardHTML).join("") : ""}
@@ -1848,6 +2129,8 @@ function openStage(id) {
   if (ib) ib.addEventListener("click", () => { state.mode = "beginner"; saveState(); applyPrefs(); openStepDetail(s.id); });
   if (isc) isc.addEventListener("click", () => { state.mode = "scholarly"; saveState(); applyPrefs(); openStepDetail(s.id); });
   bindDhikrButtons(document.getElementById("stepDetailContent"));
+  const _sscBtn = document.getElementById("btnStepShareCard");
+  if (_sscBtn) _sscBtn.addEventListener("click", () => openStepShareCard(s.id));
   document.getElementById("btnToggleStepDone").addEventListener("click", () => {
     if (state.completedSteps.includes(s.id)) {
       state.completedSteps = state.completedSteps.filter(x => x !== s.id);
@@ -2923,7 +3206,7 @@ const I18N_UI = {
     brand: "صلّوا كما رأيتموني أُصلّي",
     langBtn: "EN",
     drawerLang: "Language: English",
-    drawerSub: "الإصدار 1.4.9 • يعمل دون إنترنت",
+    drawerSub: "الإصدار 1.5.0 • يعمل دون إنترنت",
     drawerFoot: "إعداد وتنسيق: أبو مالك هاشم بلقصير الحضرمي",
     nav: { viewHome: "الرئيسية", viewSteps: "المراحل", viewTypes: "الصلوات", viewAdhkar: "الأذكار", viewSearch: "البحث" },
     drawerGroups: ["الأقسام التعليمية", "أدوات ومزايا", "التحديثات والتعريف"],
@@ -2948,7 +3231,7 @@ const I18N_UI = {
     modeBeg: "◈ الوضع المبسّط للمبتدئين",
     modeSch: "✦ الوضع العلمي المفصّل",
     aboutTitle: "◈ حول البرنامج",
-    aboutVer: "الإصدار 1.4.9 • يعمل دون إنترنت",
+    aboutVer: "الإصدار 1.5.0 • يعمل دون إنترنت",
     aboutDesc: "موسوعة علمية وعملية شاملة لصفة صلاة نبينا محمد ﷺ من التكبير إلى التسليم، تعتمد على الأدلة الصحيحة من الكتاب والسنة مع وضع مبسّط للمبتدئين ووضع علمي مفصّل يبيّن الحكم الفقهي والتخريج وأقوال أهل العلم، إضافة إلى أنواع الصلوات والسنن، و60 صيغة موثّقة من أذكار الصلاة، وأحكام الصلاة على الكرسي وموضعه في الصف مدعومة برسوم تعليمية مطموسة الرأس كاملًا.",
     aboutRole: "المنسّق وصاحب الفكرة",
     aboutName: "أبو مالك هاشم بلقصير الحضرمي",
@@ -2992,7 +3275,7 @@ const I18N_UI = {
     modeBeg: "◈ Simplified (Beginners)",
     modeSch: "✦ Detailed Scholarly Mode",
     aboutTitle: "◈ About the App",
-    aboutVer: "Version 1.4.9 • Works Offline",
+    aboutVer: "Version 1.5.0 • Works Offline",
     aboutDesc: "A comprehensive scientific and practical encyclopedia of our Prophet Muhammad's prayer ﷺ from Takbir to Taslim, grounded in authentic evidence from the Quran and Sunnah. Features Beginner and Detailed Scholarly modes, 10 prayer types, 60 verified Adhkar formulas, and Chair Prayer rules with fully head-obscured illustrations.",
     aboutRole: "Coordinator & Concept Creator",
     aboutName: "Abu Malik Hashim Balqaseer Al-Hadrami",
@@ -3481,6 +3764,8 @@ function rerenderActiveView() {
   else if (v === "viewCompare") renderCompareView();
   else if (v === "viewFavorites") renderFavoritesView();
   else if (v === "viewChair") renderChairView();
+  else if (v === "viewSahw") renderSahwView();
+  else if (v === "viewMistakes") renderMistakesView();
   else if (v === "viewStepDetail" && typeof currentStageId !== "undefined") openStepDetail(currentStageId);
   else if (v === "viewTypeDetail" && typeof currentTypeKey !== "undefined") openTypeDetail(currentTypeKey);
 }
@@ -4484,6 +4769,535 @@ const _simRestartBtn = document.getElementById("simRestartBtn");
 if (_simRestartBtn) _simRestartBtn.addEventListener("click", () => {
   simIdx = 0; simPlayingAll = true; renderSimView(); playCurrentSimStep();
 });
+
+
+/* ================= v1.5.0: SAHW SIMULATOR, COMMON MISTAKES & SHARE CARD ================= */
+let selectedSahwCase = "add";
+
+const SAHW_CASES = [
+  {
+    id: "add",
+    titleAr: "الزيادة في الصلاة",
+    subAr: "مثل: زيادة ركعة أو ركوع أو سجدة سهوًا",
+    posAr: "بعد السلام",
+    posType: "after",
+    howAr: "إذا تذكّرت بعد إتمام الزيادة: تكمّل صلاتك وتسلّم، ثم تسجد سجدتين للسهو تكبّر لكل سجدة وللرفع منها، ثم تجلس وتسلّم.",
+    evAr: "حديث عبد الله بن مسعود رضي الله عنه: «إذا زاد الرجل أو نقص فليسجد سجدتين»، وحديث ذي اليدين حين سلّم النبي ﷺ من اثنتين في الظهر أو العصر فأتمّ ثم سجد سجدتين بعد السلام (متفق عليهما).",
+    titleEn: "Addition (Ziyadah)",
+    subEn: "e.g., adding an extra rak'ah, ruku', or sujud unintentionally",
+    posEn: "After Taslim",
+    howEn: "Complete the prayer and make Taslim, then perform two prostrations of forgetfulness (with Takbir going down and up), then sit and make Taslim again.",
+    evEn: "Narrated by 'Abdullah ibn Mas'ud and the hadith of Dhu al-Yadayn (both agreed upon by Al-Bukhari and Muslim)."
+  },
+  {
+    id: "omit",
+    titleAr: "النقص في الصلاة",
+    subAr: "مثل: ترك التشهد الأول أو واجب من واجبات الصلاة سهوًا",
+    posAr: "قبل السلام",
+    posType: "before",
+    howAr: "تكمّل صلاتك حتى تفرغ من التشهد الأخير والدعاء، ثم قبل أن تسلّم تسجد سجدتين للسهو تكبّر لكل منهما وتجلس بينهما، ثم تسلّم. (تنبيه: إن تُرك ركنٌ كركعة أو سجدة فلا يُجبَر بسجود السهو بل لا بدّ من الإتيان به.)",
+    evAr: "حديث عبد الله بن بُحَيْنَة رضي الله عنه أن النبي ﷺ قام في اثنتين من الظهر ولم يجلس، فلما قضى صلاته وانتظر الناس تسليمه كبّر وهو جالس فسجد سجدتين قبل أن يسلّم ثم سلّم (متفق عليه).",
+    titleEn: "Omission (Naqs)",
+    subEn: "e.g., forgetting the first tashahhud or an obligatory act",
+    posEn: "Before Taslim",
+    howEn: "Finish the final tashahhud, then before making Taslim perform two prostrations of forgetfulness (with Takbir), then make Taslim. (Note: a missed pillar must be performed itself, not replaced by sujud as-sahw.)",
+    evEn: "Hadith of 'Abdullah ibn Buhaynah: the Prophet ﷺ stood after two rak'ahs without sitting, then made two prostrations before Taslim (Bukhari & Muslim)."
+  },
+  {
+    id: "doubt_likely",
+    titleAr: "الشك مع غلبة الظن",
+    subAr: "تردّدت بين 3 أو 4 ركعات، ويغلب على ظنّك مثلًا أنها 3",
+    posAr: "بعد السلام",
+    posType: "after",
+    howAr: "تبني على ما غلب على ظنّك (أي الصواب في نفسك)، فتكمّل صلاتك وتسلّم، ثم تسجد سجدتين للسهو بعد السلام وتسلّم.",
+    evAr: "حديث عبد الله بن مسعود رضي الله عنه: «إذا شكّ أحدكم في صلاته فليتحرَّ الصواب فليُتمّ عليه، ثم ليسلّم، ثم ليسجد سجدتين» (متفق عليه).",
+    titleEn: "Doubt with Probable Certainty",
+    subEn: "Uncertain between 3 or 4 rak'ahs, leaning toward one",
+    posEn: "After Taslim",
+    howEn: "Act upon what seems most likely to you, complete the prayer and make Taslim, then perform two prostrations of forgetfulness and make Taslim.",
+    evEn: "Hadith of Ibn Mas'ud: 'Let him seek what is right and complete upon it, then make Taslim, then prostrate twice' (Bukhari & Muslim)."
+  },
+  {
+    id: "doubt_equal",
+    titleAr: "الشك دون ترجيح",
+    subAr: "تردّدت بين 3 أو 4 ركعات بالتساوي دون غلبة ظن",
+    posAr: "قبل السلام",
+    posType: "before",
+    howAr: "تطرح الشك وتبني على الأقل (اليقين وهو 3 ركعات)، فتأتي بالركعة الرابعة وتتشهد، ثم تسجد سجدتين للسهو قبل السلام ثم تسلّم.",
+    evAr: "حديث أبي سعيد الخدري رضي الله عنه: «إذا شكّ أحدكم في صلاته فلم يدرِ كم صلّى ثلاثًا أم أربعًا، فليطرح الشك وليبنِ على ما استيقن، ثم يسجد سجدتين قبل أن يسلّم» (رواه مسلم).",
+    titleEn: "Doubt Without Leaning",
+    subEn: "Equally unsure between 3 or 4 rak'ahs",
+    posEn: "Before Taslim",
+    howEn: "Discard the doubt and build upon the lesser certain number (e.g., 3), complete the remaining rak'ah, then perform two prostrations before Taslim.",
+    evEn: "Hadith of Abu Sa'id al-Khudri: 'Let him cast aside the doubt and build on what he is certain of, then prostrate twice before making Taslim' (Muslim)."
+  }
+];
+
+let sahwSimIdx = 0;
+let sahwSimPlaying = false;
+let sahwSimTimer = null;
+let sahwSimAudio = null;
+
+function stopSahwSim() {
+  sahwSimPlaying = false;
+  if (sahwSimTimer) { clearTimeout(sahwSimTimer); sahwSimTimer = null; }
+  if (sahwSimAudio) { try { sahwSimAudio.pause(); sahwSimAudio.currentTime = 0; } catch(e){} sahwSimAudio = null; }
+}
+
+function getSahwSimSteps(posType) {
+  const afterSteps = [
+    { pose: "tawarruk", arTitle: "الجلوس للتشهد الأخير", enTitle: "Final Tashahhud Sitting", arDhikr: "إتمام التشهد والصلاة الإبراهيمية قبل السلام", enDhikr: "Complete the final Tashahhud and Salawat before Salam", audio: "sc_tashahhud_last_1_ar.mp3", ms: 2800 },
+    { pose: "taslim_right", arTitle: "التسليم الأول (يمينًا)", enTitle: "First Salam (Right)", arDhikr: "«السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ»", enDhikr: "Assalamu 'alaykum wa rahmatullah (right)", audio: "sc_taslim_1_ar.mp3", ms: 2400 },
+    { pose: "taslim_left", arTitle: "التسليم الثاني (يسارًا)", enTitle: "Second Salam (Left)", arDhikr: "«السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ»", enDhikr: "Assalamu 'alaykum wa rahmatullah (left)", audio: "sc_taslim_2_ar.mp3", ms: 2400 },
+    { pose: "iftirash", arTitle: "التكبير للسجدة الأولى", enTitle: "Takbir for First Prostration", arDhikr: "«اللَّهُ أَكْبَرُ» — ينزل من جلوسه للسجود", enDhikr: "Allahu Akbar — descend into the first prostration", audio: "sim_takbir_ar.mp3", ms: 2200 },
+    { pose: "sujud", arTitle: "السجدة الأولى للسهو", enTitle: "First Sujud as-Sahw", arDhikr: "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاثًا)", enDhikr: "Subhana Rabbiya al-A'la (3×)", audio: "sim_sujud_3x_ar.mp3", ms: 3200 },
+    { pose: "iftirash", arTitle: "الجلوس بين السجدتين", enTitle: "Sitting Between the Two Sujuds", arDhikr: "«رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي»", enDhikr: "Rabbighfir li, Rabbighfir li", audio: "sim_between_3x_ar.mp3", ms: 2600 },
+    { pose: "sujud", arTitle: "السجدة الثانية للسهو", enTitle: "Second Sujud as-Sahw", arDhikr: "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاثًا)", enDhikr: "Subhana Rabbiya al-A'la (3×)", audio: "sim_sujud_3x_ar.mp3", ms: 3200 },
+    { pose: "taslim_right", arTitle: "التسليم يمينًا بعد السجود", enTitle: "Final Salam (Right)", arDhikr: "«السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ»", enDhikr: "Assalamu 'alaykum wa rahmatullah (right)", audio: "sc_taslim_1_ar.mp3", ms: 2400 },
+    { pose: "taslim_left", arTitle: "التسليم يسارًا (ختام الصلاة)", enTitle: "Final Salam (Left — Complete)", arDhikr: "«السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ»", enDhikr: "Assalamu 'alaykum wa rahmatullah (left)", audio: "sc_taslim_2_ar.mp3", ms: 2400 }
+  ];
+  const beforeSteps = [
+    { pose: "tawarruk", arTitle: "الجلوس للتشهد الأخير", enTitle: "Final Tashahhud Sitting", arDhikr: "إتمام التشهد والصلاة الإبراهيمية", enDhikr: "Complete the final Tashahhud and Salawat", audio: "sc_tashahhud_last_1_ar.mp3", ms: 2800 },
+    { pose: "tawarruk", arTitle: "التكبير للسجدة الأولى (قبل السلام)", enTitle: "Takbir Before Salam", arDhikr: "«اللَّهُ أَكْبَرُ» — دون تسليم قبل السجود", enDhikr: "Allahu Akbar — prostrate without giving Salam first", audio: "sim_takbir_ar.mp3", ms: 2200 },
+    { pose: "sujud", arTitle: "السجدة الأولى للسهو", enTitle: "First Sujud as-Sahw", arDhikr: "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاثًا)", enDhikr: "Subhana Rabbiya al-A'la (3×)", audio: "sim_sujud_3x_ar.mp3", ms: 3200 },
+    { pose: "iftirash", arTitle: "الجلوس بين السجدتين", enTitle: "Sitting Between the Two Sujuds", arDhikr: "«رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي»", enDhikr: "Rabbighfir li, Rabbighfir li", audio: "sim_between_3x_ar.mp3", ms: 2600 },
+    { pose: "sujud", arTitle: "السجدة الثانية للسهو", enTitle: "Second Sujud as-Sahw", arDhikr: "«سُبْحَانَ رَبِّيَ الْأَعْلَى» (ثلاثًا)", enDhikr: "Subhana Rabbiya al-A'la (3×)", audio: "sim_sujud_3x_ar.mp3", ms: 3200 },
+    { pose: "taslim_right", arTitle: "التسليم الأول (يمينًا)", enTitle: "First Salam (Right)", arDhikr: "«السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ»", enDhikr: "Assalamu 'alaykum wa rahmatullah (right)", audio: "sc_taslim_1_ar.mp3", ms: 2400 },
+    { pose: "taslim_left", arTitle: "التسليم الثاني (يسارًا — ختام الصلاة)", enTitle: "Second Salam (Left — Complete)", arDhikr: "«السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ»", enDhikr: "Assalamu 'alaykum wa rahmatullah (left)", audio: "sc_taslim_2_ar.mp3", ms: 2400 }
+  ];
+  return posType === "after" ? afterSteps : beforeSteps;
+}
+
+function playCurrentSahwSimStep(posType) {
+  const steps = getSahwSimSteps(posType);
+  if (!sahwSimPlaying) return;
+  const st = steps[sahwSimIdx];
+  if (!st) { stopSahwSim(); renderSahwView(); return; }
+
+  let advanced = false;
+  const advance = () => {
+    if (advanced || !sahwSimPlaying) return;
+    advanced = true;
+    if (sahwSimIdx < steps.length - 1) {
+      sahwSimIdx++;
+      renderSahwView();
+      playCurrentSahwSimStep(posType);
+    } else {
+      stopSahwSim();
+      renderSahwView();
+      showToast(state.lang === "en" ? "Simulation complete ✓" : "اكتملت المحاكاة ✓");
+    }
+  };
+
+  // Visual fallback timer in case standalone preview HTML has no external audio/ folder
+  sahwSimTimer = setTimeout(advance, st.ms);
+
+  if (st.audio && typeof Audio !== "undefined") {
+    try {
+      sahwSimAudio = new Audio("audio/" + st.audio);
+      sahwSimAudio.onplaying = () => {
+        if (sahwSimTimer) { clearTimeout(sahwSimTimer); sahwSimTimer = null; }
+      };
+      sahwSimAudio.onended = () => {
+        sahwSimTimer = setTimeout(advance, 450);
+      };
+      sahwSimAudio.onerror = () => {
+        // Keep visual fallback timer running
+      };
+      sahwSimAudio.play().catch(() => {
+        // Autoplay or missing file in preview — keep visual fallback timer
+      });
+    } catch (e) {}
+  }
+}
+
+function renderSahwView() {
+  const isEn = state.lang === "en";
+  document.getElementById("sahwHeaderTitle").textContent = isEn ? "Sujud as-Sahw Simulator" : "محاكي سجود السهو";
+  document.getElementById("sahwHeaderPill").textContent = isEn ? "Interactive" : "تفاعلي";
+  const cur = SAHW_CASES.find(c => c.id === selectedSahwCase) || SAHW_CASES[0];
+  const badgeCls = cur.posType === "before" ? "sahw-badge-before" : "sahw-badge-after";
+  const simSteps = getSahwSimSteps(cur.posType);
+  if (sahwSimIdx >= simSteps.length) sahwSimIdx = 0;
+  const st = simSteps[sahwSimIdx];
+  const pct = Math.round(((sahwSimIdx + 1) / simSteps.length) * 100);
+
+  const el = document.getElementById("sahwContent");
+  el.innerHTML = `
+    <div class="card" style="margin-bottom:10px;">
+      <p style="margin:0 0 10px; font-size:0.9rem; line-height:1.65; color:var(--text-muted);">
+        ${isEn
+          ? "Select what happened in your prayer to run the step-by-step visual simulator and see whether Sujud as-Sahw is before or after Taslim:"
+          : "اختر الحالة التي وقعت لك أثناء الصلاة لتشاهد فورًا <strong>المحاكي المصوّر بالخطوات والصوت</strong> تحتها مباشرة وتعرف هل السجود قبل السلام أم بعده:"}
+      </p>
+      <div class="sahw-grid">
+        ${SAHW_CASES.map(c => `
+          <button type="button" class="sahw-opt ${c.id === cur.id ? "active" : ""}" data-sahw-case="${c.id}">
+            <div class="sahw-opt-title">${isEn ? c.titleEn : c.titleAr}</div>
+            <div class="sahw-opt-sub">${isEn ? c.subEn : c.subAr}</div>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card" style="border:1.5px solid var(--primary);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <strong style="color:var(--primary); font-size:1rem;">◈ ${isEn ? cur.titleEn : cur.titleAr}</strong>
+        <span class="${badgeCls}">${isEn ? cur.posEn : cur.posAr}</span>
+      </div>
+
+      <div class="sahw-sim-box">
+        <div class="sahw-sim-head">
+          <span>${isEn ? "▣ Step-by-Step Visual Simulator" : "▣ محاكي مرئي بالصور والخطوات"}</span>
+          <span>${isEn ? `Step ${sahwSimIdx + 1} / ${simSteps.length}` : `خطوة ${sahwSimIdx + 1} من ${simSteps.length}`}</span>
+        </div>
+        <div class="sahw-sim-stage">
+          <div class="sahw-sim-frame">
+            ${getPoseIllustration(st.pose, isEn ? st.enTitle : st.arTitle)}
+          </div>
+          <div class="sahw-sim-title">${isEn ? st.enTitle : st.arTitle}</div>
+          <div class="sahw-sim-dhikr">${isEn ? st.enDhikr : st.arDhikr}</div>
+          <div class="sahw-sim-progress"><div style="width:${pct}%"></div></div>
+          <div class="sahw-sim-controls">
+            <button type="button" class="small-btn" id="sahwSimPrev" ${sahwSimIdx === 0 ? "disabled" : ""}>${isEn ? "← Prev" : "→ السابق"}</button>
+            <button type="button" class="small-btn active" id="sahwSimPlay" style="background:var(--primary); color:#fff; border-color:var(--primary); font-weight:800;">
+              ${sahwSimPlaying ? (isEn ? "❚❚ Pause" : "❚❚ إيقاف") : (isEn ? "▶ Play Simulation" : "▶ تشغيل المحاكاة")}
+            </button>
+            <button type="button" class="small-btn" id="sahwSimNext" ${sahwSimIdx === simSteps.length - 1 ? "disabled" : ""}>${isEn ? "Next →" : "التالي ←"}</button>
+            <button type="button" class="small-btn" id="sahwSimRestart">${isEn ? "↺ Restart" : "↺ إعادة"}</button>
+          </div>
+          <div class="sahw-sim-timeline">
+            ${simSteps.map((_, idx) => `<button type="button" class="sahw-sim-dot ${idx === sahwSimIdx ? "active" : ""}" data-sahw-step="${idx}">${idx + 1}</button>`).join("")}
+          </div>
+          <div class="sahw-sim-note">${isEn
+            ? "Educational blurred-head illustrations. Real audio plays automatically inside the installed APK; preview advances automatically visually."
+            : "رسوم تعليمية مطموسة الرأس. الصوت يعمل تلقائيًا داخل التطبيق المثبّت (APK)، وفي المعاينة يتقدّم العرض تلقائيًا بالصور."
+          }</div>
+        </div>
+      </div>
+
+      <p style="margin:12px 0 10px; line-height:1.75; font-size:0.93rem;">${isEn ? cur.howEn : cur.howAr}</p>
+      <div class="evidence-box">
+        <strong style="display:block; color:var(--gold); margin-bottom:4px;">◈ ${isEn ? "Evidence" : "الدليل من السنة الصحيحة"}</strong>
+        ${isEn ? cur.evEn : cur.evAr}
+      </div>
+      <div class="variation-box" style="margin-top:10px;">
+        <strong style="display:block; color:var(--primary); margin-bottom:4px;">✦ ${isEn ? "Scholarly Note" : "تنبيه علمي مهم"}</strong>
+        ${isEn
+          ? "The core remembrance in the two prostrations of forgetfulness is the same as regular prostration: Subhana Rabbiya al-A'la. The prayer remains valid whether performed before or after Taslim, and following the position above reflects the strongest evidence."
+          : "الذِّكر في سجدتي السهو كالذِّكر في سجود الصلاة: «سبحان ربي الأعلى»، وتصحّ الصلاة بالسجود قبل السلام أو بعده، وإنما التفصيل أعلاه بيانٌ للأفضل والأوفق للسنة (وهو اختيار الشيخ ابن عثيمين رحمه الله وغيره من المحققين)."}
+      </div>
+    </div>
+  `;
+
+  el.querySelectorAll("[data-sahw-case]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      stopSahwSim();
+      selectedSahwCase = btn.dataset.sahwCase;
+      sahwSimIdx = 0;
+      renderSahwView();
+    });
+  });
+
+  el.querySelectorAll("[data-sahw-step]").forEach(dot => {
+    dot.addEventListener("click", () => {
+      stopSahwSim();
+      sahwSimIdx = Number(dot.dataset.sahwStep);
+      renderSahwView();
+    });
+  });
+
+  const prevBtn = document.getElementById("sahwSimPrev");
+  const nextBtn = document.getElementById("sahwSimNext");
+  const playBtn = document.getElementById("sahwSimPlay");
+  const rstBtn = document.getElementById("sahwSimRestart");
+
+  if (prevBtn) prevBtn.addEventListener("click", () => { stopSahwSim(); if (sahwSimIdx > 0) sahwSimIdx--; renderSahwView(); });
+  if (nextBtn) nextBtn.addEventListener("click", () => { stopSahwSim(); if (sahwSimIdx < simSteps.length - 1) sahwSimIdx++; renderSahwView(); });
+  if (rstBtn) rstBtn.addEventListener("click", () => { stopSahwSim(); sahwSimIdx = 0; renderSahwView(); });
+  if (playBtn) playBtn.addEventListener("click", () => {
+    if (sahwSimPlaying) {
+      stopSahwSim();
+      renderSahwView();
+    } else {
+      if (sahwSimIdx >= simSteps.length - 1) sahwSimIdx = 0;
+      sahwSimPlaying = true;
+      renderSahwView();
+      playCurrentSahwSimStep(cur.posType);
+    }
+  });
+}
+
+const COMMON_MISTAKES = [
+  {
+    tAr: "1. العجلة وترك الطمأنينة",
+    badAr: "الانتقال السريع بين الركوع والرفع والسجود كالنقر دون استقرار.",
+    goodAr: "الاطمئنان حتى يرجع كل فقار وعظم إلى موضعه في كل ركن.",
+    evAr: "حديث المسيء صلاته: «ثم اركع حتى تطمئن راكعًا، ثم ارفع حتى تعتدل قائمًا» (متفق عليه).",
+    tEn: "1. Rushing Without Calmness (Tuma'ninah)",
+    badEn: "Moving rapidly between bowing, rising, and prostrating without pausing.",
+    goodEn: "Settling calmly in every pillar until each joint returns to its place.",
+    evEn: "Hadith of the man who prayed badly (Al-Bukhari & Muslim)."
+  },
+  {
+    tAr: "2. افتراش الذراعين في السجود",
+    badAr: "إلصاق الساعدين أو المرفقين بالأرض حال السجود.",
+    goodAr: "رفع المرفقين عن الأرض ومجافاة العضدين عن الجنبين (ما لم يضيّق على مجاوره).",
+    evAr: "قال ﷺ: «اعتدلوا في السجود، ولا يبسط أحدكم ذراعيه انبساط الكلب» (متفق عليه).",
+    tEn: "2. Laying Forearms Flat in Sujud",
+    badEn: "Resting the elbows and forearms flat on the ground.",
+    goodEn: "Lifting the elbows off the ground and keeping arms away from the sides.",
+    evEn: "Agreed upon by Al-Bukhari and Muslim."
+  },
+  {
+    tAr: "3. رفع البصر إلى السماء",
+    badAr: "رفع النظر للأعلى أثناء القيام أو الدعاء في الصلاة.",
+    goodAr: "إبقاء النظر في موضع السجود خشوعًا وأدبًا.",
+    evAr: "نهى النبي ﷺ بشدة عن رفع البصر إلى السماء في الصلاة (رواه البخاري ومسلم).",
+    tEn: "3. Looking Upward to the Sky",
+    badEn: "Raising the eyes upward while standing or supplicating in prayer.",
+    goodEn: "Keeping the gaze fixed on the place of prostration.",
+    evEn: "Strongly prohibited in Sahih al-Bukhari & Muslim."
+  },
+  {
+    tAr: "4. مسابقة الإمام",
+    badAr: "الركوع أو السجود أو الرفع قبل الإمام أو معه تمامًا.",
+    goodAr: "متابعة الإمام والدخول في الحركة بعد تمام تكبيره.",
+    evAr: "قال ﷺ: «إنما جُعل الإمام ليؤتمّ به؛ فإذا كبّر فكبّروا، وإذا ركع فاركعوا» (متفق عليه).",
+    tEn: "4. Preceding the Imam",
+    badEn: "Bowing, prostrating, or rising before or simultaneously with the Imam.",
+    goodEn: "Following the Imam calmly after he completes the Takbir.",
+    evEn: "Agreed upon by Al-Bukhari and Muslim."
+  },
+  {
+    tAr: "5. عدم تسوية الظهر في الركوع",
+    badAr: "تقوّس الظهر أو رفع الرأس أو خفضه عن مستوى الظهر.",
+    goodAr: "تسوية الظهر مع الرأس في خط مستقيم وتمكين اليدين من الركبتين.",
+    evAr: "كان ﷺ إذا ركع هَصَرَ ظهره ولم يُصَوِّب رأسه ولم يُقْنِعْه، بل بين ذلك (مسلم).",
+    tEn: "5. Uneven Back in Ruku'",
+    badEn: "Hunching the back or tilting the head too high or too low.",
+    goodEn: "Keeping the back flat and head level with it, hands firmly on knees.",
+    evEn: "Sahih Muslim."
+  },
+  {
+    tAr: "6. ترك تمكين أحد أعضاء السجود السبعة",
+    badAr: "رفع الأنف عن الأرض أو رفع القدمين أو عدم استقرار أصابع القدمين نحو القبلة.",
+    goodAr: "تمكين الجبهة والأنف معًا، واليدين، والركبتين، وأطراف القدمين من الأرض.",
+    evAr: "حديث ابن عباس رضي الله عنهما: «أُمرتُ أن أسجد على سبعة أعظم...» (متفق عليه).",
+    tEn: "6. Lifting One of the Seven Limbs in Sujud",
+    badEn: "Lifting the nose, feet, or toes off the ground during prostration.",
+    goodEn: "Firmly placing forehead & nose together, both palms, both knees, and toes.",
+    evEn: "Hadith of Ibn 'Abbas (Al-Bukhari & Muslim)."
+  },
+  {
+    tAr: "7. إهمال السترة للمنفرد والإمام",
+    badAr: "ترك ما يستر موضع الصلاة في مكان مفتوح يمرّ فيه الناس.",
+    goodAr: "الصلاة إلى سترة كجدار أو سارية أو عمود والدنوّ منها.",
+    evAr: "قال ﷺ: «إذا صلّى أحدكم فليصلِّ إلى سترة وليدنُ منها» (أبو داود بسند صحيح).",
+    tEn: "7. Neglecting the Sutrah (Barrier)",
+    badEn: "Praying in an open walkway without facing a barrier.",
+    goodEn: "Praying near and facing a wall, pillar, or object as a sutrah.",
+    evEn: "Authentic narration (Abu Dawud)."
+  },
+  {
+    tAr: "8. التشويش برفع الصوت بجانب المصلّين",
+    badAr: "الجهر الزائد بالذكر أو القراءة في صلاة الجماعة بما يشتّت المجاورين.",
+    goodAr: "الإسرار بالذكر الفردي بما يُسمع النفس فقط دون إيذاء الآخرين.",
+    evAr: "نهى ﷺ عن الجهر على بعضهم بالقرآن وقال: «لا يجهر بعضكم على بعض» (صحيح، مالك وأحمد).",
+    tEn: "8. Disturbing Nearby Worshippers with Loud Voice",
+    badEn: "Reciting or saying adhkar loudly enough to distract people beside you.",
+    goodEn: "Lowering personal adhkar so only you hear them.",
+    evEn: "Authentic report forbidding raising voices over one another in prayer."
+  }
+];
+
+function renderMistakesView() {
+  const isEn = state.lang === "en";
+  document.getElementById("mistakesHeaderTitle").textContent = isEn ? "Common Prayer Mistakes" : "الأخطاء الشائعة في الصلاة";
+  document.getElementById("mistakesHeaderPill").textContent = isEn ? "8 Comparisons" : "8 مقارنة";
+  document.getElementById("mistakesContent").innerHTML = COMMON_MISTAKES.map(m => `
+    <div class="mistake-card">
+      <strong style="color:var(--primary); font-size:0.95rem;">${isEn ? m.tEn : m.tAr}</strong>
+      <div class="mistake-row">
+        <div class="mistake-bad"><strong>✕ ${isEn ? "Common Mistake" : "الخطأ الشائع"}</strong>${isEn ? m.badEn : m.badAr}</div>
+        <div class="mistake-good"><strong>✓ ${isEn ? "Correct Sunnah" : "الصفة الصحيحة"}</strong>${isEn ? m.goodEn : m.goodAr}</div>
+      </div>
+      <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">◈ ${isEn ? m.evEn : m.evAr}</div>
+    </div>
+  `).join("");
+}
+
+/* ---- Offline Share Card Generator (1080x1080 PNG) ---- */
+let lastShareCardBlob = null;
+let lastShareCardFilename = "sallu-kama-card.png";
+
+function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+  const clean = String(text || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const words = clean.split(" ");
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    const test = cur ? cur + " " + w : w;
+    if (ctx.measureText(test).width > maxWidth && cur) {
+      lines.push(cur);
+      cur = w;
+      if (lines.length >= maxLines - 1) break;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  if (lines.length === maxLines && words.length > 0 && clean.length > lines.join(" ").length + 5) {
+    lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, "") + " ...";
+  }
+  return lines;
+}
+
+function openStepShareCard(stepId) {
+  const s = STAGES.find(x => x.id === stepId);
+  if (!s) return;
+  const isEn = state.lang === "en";
+  const en = (typeof STAGES_EN !== "undefined" && STAGES_EN[stepId]) ? STAGES_EN[stepId] : null;
+  const title = (isEn && en) ? `${stepId}. ${en.title}` : `${stepId}. ${s.title}`;
+  const badge = (isEn && en) ? en.badge : (s.ruling || "");
+  const body = (isEn && en) ? en.simple : (s.simple || s.rulingText || "");
+  const evidence = (isEn && en) ? en.evidence : (s.evidence || "");
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1080;
+  const ctx = canvas.getContext("2d");
+
+  // Background gradient (emerald dark)
+  const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+  grad.addColorStop(0, "#0b3b2d");
+  grad.addColorStop(1, "#12523f");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1080);
+
+  // Subtle inner frame in gold
+  ctx.strokeStyle = "#d4af37";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(42, 42, 996, 996);
+  ctx.strokeStyle = "rgba(212,175,55,0.35)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(58, 58, 964, 964);
+
+  // Header brand
+  ctx.direction = isEn ? "ltr" : "rtl";
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#e8cf7a";
+  ctx.font = "bold 36px sans-serif";
+  ctx.fillText(isEn ? "Pray as You Have Seen Me Pray" : "صلّوا كما رأيتموني أُصلّي", 540, 130);
+
+  // Ornamental divider
+  ctx.fillStyle = "#d4af37";
+  ctx.fillRect(340, 160, 400, 3);
+
+  // Step title
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 52px sans-serif";
+  const titleLines = wrapCanvasText(ctx, title, 860, 2);
+  let y = 250;
+  titleLines.forEach(line => { ctx.fillText(line, 540, y); y += 68; });
+
+  // Badge pill
+  if (badge) {
+    ctx.fillStyle = "rgba(212,175,55,0.22)";
+    ctx.beginPath();
+    ctx.roundRect(380, y - 10, 320, 56, 28);
+    ctx.fill();
+    ctx.strokeStyle = "#d4af37";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#f2dd92";
+    ctx.font = "bold 28px sans-serif";
+    ctx.fillText(badge, 540, y + 28);
+    y += 90;
+  } else {
+    y += 30;
+  }
+
+  // Main body text
+  ctx.fillStyle = "#f4f1e8";
+  ctx.font = "34px sans-serif";
+  const bodyLines = wrapCanvasText(ctx, body, 860, 6);
+  bodyLines.forEach(line => { ctx.fillText(line, 540, y); y += 56; });
+
+  // Evidence box
+  if (evidence) {
+    y = Math.max(y + 24, 720);
+    ctx.fillStyle = "rgba(0,0,0,0.24)";
+    ctx.beginPath();
+    ctx.roundRect(95, y - 34, 890, 185, 22);
+    ctx.fill();
+    ctx.fillStyle = "#e8cf7a";
+    ctx.font = "bold 26px sans-serif";
+    ctx.fillText(isEn ? "◈ Evidence" : "◈ الدليل الموثّق", 540, y + 8);
+    ctx.fillStyle = "#e6e2d3";
+    ctx.font = "27px sans-serif";
+    const evLines = wrapCanvasText(ctx, evidence, 820, 3);
+    let ey = y + 54;
+    evLines.forEach(line => { ctx.fillText(line, 540, ey); ey += 40; });
+  }
+
+  // Footer
+  ctx.fillStyle = "rgba(232,207,122,0.88)";
+  ctx.font = "26px sans-serif";
+  ctx.fillText(
+    isEn
+      ? "Prepared by: Abu Malik Hashim Balqaseer • Offline App"
+      : "إعداد: أبو مالك هاشم بلقصير الحضرمي • تطبيق أوفلاين",
+    540,
+    985
+  );
+
+  lastShareCardFilename = `sallu-kama-step-${stepId}.png`;
+  document.getElementById("shareModalTitle").textContent = isEn ? "▣ Ready-to-Share Card" : "▣ بطاقة علمية جاهزة للمشاركة";
+  document.getElementById("btnShareCardNative").textContent = isEn ? "◈ Share Image" : "◈ مشاركة الصورة";
+  document.getElementById("btnDownloadCardPng").textContent = isEn ? "↓ Save PNG" : "↓ حفظ كصورة PNG";
+
+  canvas.toBlob(blob => {
+    lastShareCardBlob = blob;
+    const url = URL.createObjectURL(blob);
+    document.getElementById("shareCardImg").src = url;
+    document.getElementById("shareCardModal").classList.add("open");
+  }, "image/png");
+}
+
+(function bindShareCardModal() {
+  const modal = document.getElementById("shareCardModal");
+  const closeBtn = document.getElementById("btnCloseShareCard");
+  if (closeBtn && modal) closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+  if (modal) modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+  const shareBtn = document.getElementById("btnShareCardNative");
+  if (shareBtn) shareBtn.addEventListener("click", async () => {
+    if (!lastShareCardBlob) return;
+    const file = new File([lastShareCardBlob], lastShareCardFilename, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: "صلّوا كما رأيتموني أُصلّي" });
+        return;
+      } catch (e) {}
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(lastShareCardBlob);
+    a.download = lastShareCardFilename;
+    a.click();
+    showToast(state.lang === "en" ? "Card saved as image ✓" : "تم حفظ البطاقة كصورة ✓");
+  });
+
+  const dlBtn = document.getElementById("btnDownloadCardPng");
+  if (dlBtn) dlBtn.addEventListener("click", () => {
+    if (!lastShareCardBlob) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(lastShareCardBlob);
+    a.download = lastShareCardFilename;
+    a.click();
+    showToast(state.lang === "en" ? "Card saved as image ✓" : "تم حفظ البطاقة كصورة ✓");
+  });
+})();
 
 </script>
 

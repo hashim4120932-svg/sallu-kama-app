@@ -139,7 +139,7 @@ class MainActivity : AppCompatActivity() {
                     val body = conn.inputStream.bufferedReader().use { it.readText() }
                     val json = JSONObject(body)
                     val latestTag = json.optString("tag_name", "").trim()
-                    if (latestTag.isNotEmpty() && isNewerTag(latestTag, "v1.4.9")) {
+                    if (latestTag.isNotEmpty() && isNewerTag(latestTag, "v1.5.0")) {
                         val assets = json.optJSONArray("assets")
                         var downloadUrl = "https://github.com/hashim4120932-svg/sallu-kama-app/releases/latest"
                         if (assets != null) {
